@@ -60,7 +60,8 @@ export function CakeOrderModal({ cake, onClose }: CakeOrderModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="cake-order-modal-title"
-      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-charcoal/80 backdrop-blur-xs"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 backdrop-blur-xs"
+      style={{ backgroundColor: 'rgba(30, 21, 18, 0.82)' }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -86,7 +87,7 @@ export function CakeOrderModal({ cake, onClose }: CakeOrderModalProps) {
                 >
                   {cake.name}
                 </h3>
-                <p className="font-label text-label-sm text-charcoal/80">
+                <p className="font-label text-label-sm text-light-on-surface-variant">
                   Add details (optional)
                 </p>
               </div>

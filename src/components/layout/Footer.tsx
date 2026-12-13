@@ -19,7 +19,7 @@ export function Footer() {
             <p className="font-headline text-headline-md text-pure-white leading-none">
               {CONTACT.brandName}
             </p>
-            <p className="text-[16px] text-cream/85 mt-1">
+            <p className="text-[16px] text-cream mt-1">
               {CONTACT.tagline}
             </p>
           </div>
@@ -40,7 +40,7 @@ export function Footer() {
           >
             Call: {CONTACT.phoneDisplay}
           </a>
-          <span className="text-cream/85 text-body-sm font-normal">
+          <span className="text-cream text-body-sm font-normal">
             {SITE.footer.credit}
           </span>
         </div>

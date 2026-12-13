@@ -6,3 +6,5 @@ design/
 scratch/
 .env
 .env.*
+
+.vercel

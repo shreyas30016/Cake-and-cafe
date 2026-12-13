@@ -24,11 +24,11 @@ export function FindUsSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* 240px Non-scroll-trapping Google Map with Tap-to-Interact Overlay */}
-          <div className="lg:col-span-7 relative h-[240px] rounded-lg overflow-hidden border border-charcoal/15 bg-pure-white shadow-sm">
+          <div className="lg:col-span-7 relative h-[240px] rounded-lg overflow-hidden border border-cream-border bg-warm-cream shadow-sm">
             <iframe
               title="Google Map showing 7th Heaven Cake Shop Kankavli"
               src={mapEmbedUrl}
-              loading="lazy"
+              loading="eager"
               referrerPolicy="no-referrer-when-downgrade"
               className={`w-full h-[240px] border-0 ${
                 mapInteractive ? 'pointer-events-auto' : 'pointer-events-none'
@@ -36,11 +36,14 @@ export function FindUsSection() {
             />
 
             {!mapInteractive && (
-              <div className="absolute inset-0 bg-charcoal/20 flex items-center justify-center p-4">
+              <div
+                style={{ backgroundColor: 'rgba(30, 21, 18, 0.25)' }}
+                className="absolute inset-0 flex items-center justify-center p-4"
+              >
                 <button
                   type="button"
                   onClick={() => setMapInteractive(true)}
-                  className="min-h-[44px] rounded-lg bg-pure-white text-charcoal border border-charcoal/20 px-4 py-2 font-label text-label-sm shadow-sm interactive-press hover:bg-warm-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                  className="min-h-[44px] rounded-lg bg-pure-white text-charcoal border border-cream-border px-4 py-2 font-label text-label-sm shadow-sm interactive-press hover:bg-warm-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
                 >
                   Tap to open map
                 </button>
@@ -49,8 +52,8 @@ export function FindUsSection() {
           </div>
 
           {/* Right Info Column: Null address/hours blocks hidden automatically */}
-          <div className="lg:col-span-5 flex flex-col gap-5 border-t lg:border-t-0 lg:border-l border-charcoal/15 pt-5 lg:pt-0 lg:pl-8">
-            <div className="flex flex-col gap-4 divide-y divide-charcoal/15">
+          <div className="lg:col-span-5 flex flex-col gap-5 border-t lg:border-t-0 lg:border-l border-cream-border pt-5 lg:pt-0 lg:pl-8">
+            <div className="flex flex-col gap-4 divide-y divide-cream-border">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-deep-brick shrink-0 mt-0.5" aria-hidden="true" />
                 <div>

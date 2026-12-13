@@ -36,7 +36,8 @@ export function MenuItemModal({ item, onClose }: MenuItemModalProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[60] bg-charcoal/85 backdrop-blur-xs flex items-center justify-center p-4"
+      style={{ backgroundColor: 'rgba(30, 21, 18, 0.85)' }}
+      className="fixed inset-0 z-[60] backdrop-blur-xs flex items-center justify-center p-4"
     >
       <div className="w-full max-w-lg rounded-xl bg-charcoal-card border border-dark-border shadow-xl overflow-hidden flex flex-col max-h-[88svh] overflow-y-auto">
         <div className="relative h-60 sm:h-72 bg-charcoal border-b border-dark-border overflow-hidden">
@@ -83,7 +84,7 @@ export function MenuItemModal({ item, onClose }: MenuItemModalProps) {
           <p className="text-[16px] text-cream">{item.description}</p>
 
           <div className="rounded-lg bg-charcoal border border-dark-border px-4 py-3 flex items-center justify-between gap-2">
-            <span className="font-label text-label-sm text-cream/85">
+            <span className="font-label text-label-sm text-cream">
               Freshly prepared in Kankavli
             </span>
             <span className="font-label text-label-sm text-brand-orange">

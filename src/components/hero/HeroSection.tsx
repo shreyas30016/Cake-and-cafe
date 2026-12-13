@@ -87,7 +87,7 @@ export function HeroSection() {
             >
               Call {CONTACT.phoneDisplay}
             </a>
-            <span className="text-cream/90">Home delivery in {CONTACT.city}</span>
+            <span className="text-cream">Home delivery in {CONTACT.city}</span>
           </div>
         </div>
 
@@ -96,7 +96,7 @@ export function HeroSection() {
           {HERO_PHOTOS.map((photo) => (
             <div
               key={photo.key}
-              className="relative h-20 sm:h-28 md:h-40 rounded-lg overflow-hidden border border-pure-white/40 bg-charcoal-card"
+              className="relative h-20 sm:h-28 md:h-40 rounded-lg overflow-hidden border border-dark-border bg-charcoal-card"
             >
               <DemoImage
                 imageKey={photo.key}

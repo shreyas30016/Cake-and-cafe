@@ -122,7 +122,7 @@ export function AmbienceSection() {
                 >
                   <span
                     className={`block rounded-full transition-all ${
-                      active ? 'w-5 h-2 bg-brand-orange' : 'w-2 h-2 bg-cream/40'
+                      active ? 'w-5 h-2 bg-brand-orange' : 'w-2 h-2 bg-pure-white opacity-40'
                     }`}
                   />
                 </button>

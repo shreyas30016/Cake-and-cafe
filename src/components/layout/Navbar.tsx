@@ -9,7 +9,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-dark-border">
+    <header className="sticky top-0 z-40 bg-charcoal border-b border-dark-border">
       <div className="max-w-7xl mx-auto px-5 py-2.5 md:py-3.5 flex items-center justify-between gap-4">
         <a
           href="#top"
@@ -27,7 +27,7 @@ export function Navbar() {
             <span className="block font-headline text-title-md md:text-headline-md text-pure-white leading-none">
               {CONTACT.shortName}
             </span>
-            <span className="block font-label text-label-sm text-cream/85 leading-tight">
+            <span className="block font-label text-label-sm text-cream leading-tight">
               {CONTACT.city}
             </span>
           </div>

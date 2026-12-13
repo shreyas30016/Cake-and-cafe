@@ -1,33 +1,39 @@
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { buildWhatsAppUrl, CONTACT } from '../../data/contact';
 import { SITE_ASSETS } from '../../data/images';
 import { SITE } from '../../data/site';
-import { Button } from '../kit/Button';
+import { Button } from '../kit';
 
 export function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <header className="bg-charcoal border-b border-dark-border sticky top-0 z-40">
-      <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-14 md:h-20 flex items-center justify-between gap-4 md:gap-6">
+    <header className="sticky top-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-dark-border">
+      <div className="max-w-7xl mx-auto px-5 py-2.5 md:py-3.5 flex items-center justify-between gap-4">
         <a
           href="#top"
-          className="flex items-center gap-2 md:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-full pr-2"
+          onClick={() => setMenuOpen(false)}
+          className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-full"
         >
           <img
             src={SITE_ASSETS.logo.src}
             alt={SITE_ASSETS.logo.alt}
             width={SITE_ASSETS.logo.width}
             height={SITE_ASSETS.logo.height}
-            className="w-9 h-9 md:w-12 md:h-12 rounded-full object-cover bg-pure-white border border-brand-orange md:border-2 shrink-0"
+            className="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover bg-pure-white border border-brand-orange shrink-0"
           />
           <div>
-            <span className="block font-headline text-title-md md:text-headline-md text-pure-white leading-none uppercase">
+            <span className="block font-headline text-title-md md:text-headline-md text-pure-white leading-none">
               {CONTACT.shortName}
             </span>
-            <span className="block font-label text-label-sm text-brand-orange tracking-normal md:tracking-widest uppercase">
+            <span className="block font-label text-label-sm text-cream/85 leading-tight">
               {CONTACT.city}
             </span>
           </div>
         </a>
 
+        {/* Desktop Links + CTA */}
         <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
           {SITE.navLinks.map((link) => (
             <a
@@ -49,17 +55,38 @@ export function Navbar() {
           </Button>
         </nav>
 
-        <Button
-          href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
-          target="_blank"
-          rel="noreferrer"
-          variant="primary"
-          size="sm"
-          className="md:hidden"
+        {/* Mobile Hamburger Toggle (no Order Now button on mobile) */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav-drawer"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="md:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg border border-dark-border bg-charcoal-card text-pure-white flex items-center justify-center interactive-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
         >
-          Order Now
-        </Button>
+          {menuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+        </button>
       </div>
+
+      {/* Mobile Collapsible Menu */}
+      {menuOpen && (
+        <nav
+          id="mobile-nav-drawer"
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-dark-border bg-charcoal px-5 py-3 flex flex-col divide-y divide-dark-border"
+        >
+          {SITE.navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className="py-3 font-label text-body-md text-cream hover:text-brand-orange min-h-[44px] flex items-center"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }

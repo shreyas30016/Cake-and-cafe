@@ -1,181 +1,135 @@
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useRef, useState } from 'react';
 import type { DemoImageKey } from '../../data/images';
 import { SITE } from '../../data/site';
 import { DemoImage, SectionHeading } from '../kit';
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-interface AmbienceFrame {
+interface CafePhotoSlide {
   id: string;
   imageKey: DemoImageKey;
   caption: string;
-  tiltClass: string;
-  parallaxY: number;
 }
 
-const AMBIENCE_FRAMES: AmbienceFrame[] = [
-  {
-    id: 'edison-bulbs',
-    imageKey: 'ambienceEdisonBulbs',
-    caption: 'Hanging Edison Bulbs & Brick Wall',
-    tiltClass: '-rotate-2',
-    parallaxY: -18,
-  },
+const INSIDE_PHOTOS: CafePhotoSlide[] = [
   {
     id: 'brick-wall',
     imageKey: 'ambienceBrickWall',
-    caption: 'Glowing Wall & Framed Memories',
-    tiltClass: 'rotate-2 md:rotate-1',
-    parallaxY: 14,
+    caption: 'Warm brick wall seating and cozy lights',
+  },
+  {
+    id: 'edison-bulbs',
+    imageKey: 'ambienceEdisonBulbs',
+    caption: 'Hanging Edison bulbs and green ivy',
   },
   {
     id: 'pastry-counter',
     imageKey: 'ambiencePastryCounter',
-    caption: 'Glass Pastry Counter & Desserts',
-    tiltClass: '-rotate-1',
-    parallaxY: -12,
+    caption: 'Fresh cake and pastry counter',
   },
 ];
 
 export function AmbienceSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const bgRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [brokenIds, setBrokenIds] = useState<Set<string>>(() => new Set());
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        if (bgRef.current && sectionRef.current) {
-          gsap.fromTo(
-            bgRef.current,
-            { yPercent: -6 },
-            {
-              yPercent: 6,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.7,
-              },
-            }
-          );
-        }
+  const visiblePhotos = INSIDE_PHOTOS.filter((p) => !brokenIds.has(p.id));
 
-        const frames = gsap.utils.toArray<HTMLElement>('[data-ambience-frame]', sectionRef.current);
-        frames.forEach((frame, idx) => {
-          const offset = AMBIENCE_FRAMES[idx]?.parallaxY ?? 0;
-          gsap.fromTo(
-            frame,
-            { y: -offset },
-            {
-              y: offset,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.6,
-              },
-            }
-          );
-        });
-      });
-    },
-    { scope: sectionRef }
-  );
+  const markBroken = (id: string) => {
+    setBrokenIds((prev) => {
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  };
+
+  const handleScroll = () => {
+    const track = trackRef.current;
+    if (!track || visiblePhotos.length === 0) return;
+    const cards = Array.from(track.children) as HTMLElement[];
+    const center = track.scrollLeft + track.clientWidth * 0.4;
+    let closest = 0;
+    let minDist = Infinity;
+    cards.forEach((card, idx) => {
+      const dist = Math.abs(card.offsetLeft - center + card.clientWidth * 0.4);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = idx;
+      }
+    });
+    if (closest !== activeIndex) setActiveIndex(closest);
+  };
+
+  const scrollToSlide = (idx: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const child = track.children[idx] as HTMLElement | undefined;
+    if (!child) return;
+    setActiveIndex(idx);
+    track.scrollTo({ left: child.offsetLeft, behavior: 'smooth' });
+  };
 
   return (
     <section
-      ref={sectionRef}
       id="ambience"
-      className="scroll-mt-16 md:scroll-mt-24 relative overflow-hidden bg-deep-brick py-10 md:py-16"
+      className="scroll-mt-16 md:scroll-mt-20 bg-charcoal text-cream py-12 border-t border-dark-border overflow-x-clip"
     >
-      {/* Parallax Brick Wall Backdrop */}
-      <div
-        ref={bgRef}
-        aria-hidden="true"
-        className="absolute -inset-y-8 inset-x-0 will-change-transform"
-      >
-        <DemoImage
-          imageKey="ambienceBrickWall"
-          label="7th Heaven Brick Wall Ambience"
-          iconKind="food"
-          className="w-full h-full object-cover opacity-30"
-          fallbackClassName="opacity-30"
-        />
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-deep-brick/55 to-charcoal/85"
-      />
-      <div aria-hidden="true" className="film-grain" />
+      <div className="max-w-7xl mx-auto px-5 flex flex-col gap-6 min-w-0">
+        <SectionHeading title={SITE.ambienceSection.heading} />
 
-      {/* Warm Flickering Edison Bulb Glows (CSS compositor animation) */}
-      <div
-        aria-hidden="true"
-        className="bulb-flicker absolute -top-16 left-1/4 w-64 h-64 rounded-full bulb-glow pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="bulb-flicker absolute -top-20 right-1/4 w-72 h-72 rounded-full bulb-glow pointer-events-none"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-5 md:gap-10">
-        <SectionHeading
-          pill={SITE.ambienceSection.eyebrow}
-          title={SITE.ambienceSection.heading}
-          scriptAccent={SITE.ambienceSection.scriptNote}
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-gutter-lg items-stretch">
-          {AMBIENCE_FRAMES.slice(0, 1).map((frame) => (
+        {/* Horizontal swipe row (~80% screen width on phones so next photo peeks) */}
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          className="flex gap-4 overflow-x-auto snap-x snap-mandatory touch-pan-x pb-1 min-w-0 max-w-full"
+          style={{ scrollbarWidth: 'none' }}
+        >
+          {visiblePhotos.map((slide) => (
             <figure
-              key={frame.id}
-              data-ambience-frame
-              className="md:col-span-7 rounded-md md:rounded-lg bg-pure-white p-2 md:p-3.5 shadow-photo-frame flex flex-col justify-between transition-transform duration-surface-enter ease-out-strong md:-rotate-1 hover:rotate-0"
+              key={slide.id}
+              className="snap-start shrink-0 w-[80%] sm:w-[48%] lg:w-[32%] rounded-lg overflow-hidden bg-charcoal-card border border-dark-border flex flex-col"
             >
-              <div className="relative h-56 sm:h-72 md:h-96 overflow-hidden rounded-sm md:rounded-md bg-charcoal">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
                 <DemoImage
-                  imageKey={frame.imageKey}
-                  label={frame.caption}
-                  iconKind="food"
+                  imageKey={slide.imageKey}
+                  label={slide.caption}
+                  loading="eager"
+                  sizes="(max-width: 639px) 80vw, (max-width: 1023px) 48vw, 32vw"
+                  onBroken={() => markBroken(slide.id)}
                   className="w-full h-full object-cover"
                 />
               </div>
-              <figcaption className="pt-3 text-left font-label text-label-lg text-charcoal">
-                {frame.caption}
+              <figcaption className="px-4 py-3 text-[16px] font-medium text-cream leading-snug">
+                {slide.caption}
               </figcaption>
             </figure>
           ))}
-
-          <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 gap-3 md:gap-4">
-            {AMBIENCE_FRAMES.slice(1).map((frame, idx) => (
-              <figure
-                key={frame.id}
-                data-ambience-frame
-                className={`rounded-md md:rounded-lg bg-pure-white p-1.5 md:p-3 shadow-photo-frame transition-transform duration-surface-enter ease-out-strong hover:rotate-0 ${
-                  idx === 0 ? 'md:rotate-1' : 'md:-rotate-1'
-                }`}
-              >
-                <div className="relative h-32 sm:h-40 md:h-40 overflow-hidden rounded-sm md:rounded-md bg-charcoal">
-                  <DemoImage
-                    imageKey={frame.imageKey}
-                    label={frame.caption}
-                    iconKind="food"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <figcaption className="pt-2 md:pt-2.5 text-center md:text-left font-label text-label-sm text-charcoal">
-                  {frame.caption}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
         </div>
+
+        {/* Pagination Dots */}
+        {visiblePhotos.length > 1 && (
+          <div className="flex items-center justify-center gap-1 lg:hidden" role="tablist" aria-label="Cafe photo slides">
+            {visiblePhotos.map((slide, idx) => {
+              const active = idx === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-label={`View photo ${idx + 1}: ${slide.caption}`}
+                  onClick={() => scrollToSlide(idx)}
+                  className="w-8 h-8 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-full"
+                >
+                  <span
+                    className={`block rounded-full transition-all ${
+                      active ? 'w-5 h-2 bg-brand-orange' : 'w-2 h-2 bg-cream/40'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

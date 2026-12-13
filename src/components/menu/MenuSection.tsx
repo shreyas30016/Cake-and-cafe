@@ -19,11 +19,21 @@ const ALL_TABS: Array<{ id: MenuCategoryId | 'all'; label: string; shortLabel: s
 
 export function MenuSection({ activeCategory, onChangeCategory }: MenuSectionProps) {
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
+  const [brokenIds, setBrokenIds] = useState<Set<string>>(() => new Set());
 
-  const filteredItems =
+  const filteredItems = (
     activeCategory === 'all'
       ? MENU_ITEMS.filter((item) => item.popular)
-      : MENU_ITEMS.filter((item) => item.category === activeCategory);
+      : MENU_ITEMS.filter((item) => item.category === activeCategory)
+  ).filter((item) => !brokenIds.has(item.id));
+
+  const markBroken = (id: string) => {
+    setBrokenIds((prev) => {
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  };
 
   const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -41,12 +51,10 @@ export function MenuSection({ activeCategory, onChangeCategory }: MenuSectionPro
   return (
     <section
       id="menu"
-      className="relative overflow-x-clip scroll-mt-16 md:scroll-mt-24 bg-charcoal py-10 md:py-16 border-t border-dark-border"
+      className="relative overflow-x-clip scroll-mt-16 md:scroll-mt-20 bg-charcoal py-12 border-t border-dark-border"
     >
-      <div aria-hidden="true" className="film-grain" />
-      <div className="relative z-10 max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-6 md:gap-10 min-w-0">
+      <div className="max-w-7xl mx-auto px-5 flex flex-col gap-6 md:gap-8 min-w-0">
         <SectionHeading
-          pill={SITE.menuSection.eyebrow}
           title={SITE.menuSection.heading}
           subtitle={SITE.menuSection.subheading}
           rightSlot={
@@ -67,7 +75,7 @@ export function MenuSection({ activeCategory, onChangeCategory }: MenuSectionPro
                     aria-selected={isSelected}
                     onClick={() => onChangeCategory(tab.id)}
                     onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                    className={`shrink-0 rounded-full px-gutter-md py-2 font-label text-label-sm interactive-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
+                    className={`shrink-0 min-h-[44px] rounded-full px-4 py-2 font-label text-label-sm interactive-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
                       isSelected
                         ? 'bg-brand-orange text-charcoal'
                         : 'bg-charcoal-card text-cream border border-dark-border hover:border-brand-orange'
@@ -86,10 +94,15 @@ export function MenuSection({ activeCategory, onChangeCategory }: MenuSectionPro
           key={activeCategory}
           role="tabpanel"
           aria-labelledby={`menu-tab-${activeCategory}`}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md md:gap-gutter-lg items-stretch"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"
         >
           {filteredItems.map((item) => (
-            <MenuCard key={item.id} item={item} onSelect={setSelectedItem} />
+            <MenuCard
+              key={item.id}
+              item={item}
+              onSelect={setSelectedItem}
+              onBroken={() => markBroken(item.id)}
+            />
           ))}
         </div>
       </div>

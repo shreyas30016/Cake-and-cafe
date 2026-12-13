@@ -1,64 +1,70 @@
-import { useState } from 'react';
-import { CakeSlice, Coffee, UtensilsCrossed } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { DEMO_IMAGES, type DemoImageKey } from '../../data/images';
 
 export interface DemoImageProps {
   imageKey: DemoImageKey;
-  label: string;
+  label?: string;
   altOverride?: string;
   className?: string;
-  fallbackClassName?: string;
   loading?: 'eager' | 'lazy';
   fetchPriority?: 'high' | 'low' | 'auto';
+  sizes?: string;
+  onBroken?: () => void;
   iconKind?: 'cake' | 'drink' | 'food';
 }
 
 export function DemoImage({
   imageKey,
-  label,
   altOverride,
   className = '',
-  fallbackClassName = '',
-  loading = 'lazy',
+  loading = 'eager',
   fetchPriority,
-  iconKind = 'cake',
+  sizes = '(max-width: 767px) 92vw, 45vw',
+  onBroken,
 }: DemoImageProps) {
   const asset = DEMO_IMAGES[imageKey];
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
 
-  if (asset.pendingFallback || hasError) {
-    const Icon =
-      iconKind === 'drink' ? Coffee : iconKind === 'food' ? UtensilsCrossed : CakeSlice;
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [imageKey]);
 
-    return (
-      <div
-        role="img"
-        aria-label={altOverride ?? asset.alt}
-        data-demo-image="true"
-        className={`w-full h-full bg-gradient-to-br from-deep-brick to-charcoal flex flex-col items-center justify-center gap-2 p-3 text-center text-cream ${fallbackClassName}`}
-      >
-        <div className="w-9 h-9 rounded-full bg-pure-white/10 border border-cream/25 flex items-center justify-center shrink-0">
-          <Icon className="w-4 h-4 text-cream" aria-hidden="true" />
-        </div>
-        <span className="font-title text-label-sm sm:text-label-lg leading-tight break-words max-w-full">
-          {label}
-        </span>
-      </div>
-    );
+  if (!asset || hasError) {
+    return null;
   }
 
   return (
-    <img
-      src={asset.src}
-      alt={altOverride ?? asset.alt}
-      width={asset.width}
-      height={asset.height}
-      loading={loading}
-      decoding="async"
-      fetchPriority={fetchPriority}
-      data-demo-image="true"
-      onError={() => setHasError(true)}
-      className={className}
-    />
+    <>
+      {!loaded && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-br from-charcoal-card to-deep-brick/35 animate-pulse"
+        />
+      )}
+      <img
+        ref={imgRef}
+        src={asset.mobileSrc}
+        srcSet={`${asset.mobileSrc} ${asset.mobileWidth}w, ${asset.src} ${asset.width}w`}
+        sizes={sizes}
+        alt={altOverride ?? asset.alt}
+        width={asset.width}
+        height={asset.height}
+        loading={loading}
+        decoding="async"
+        fetchPriority={fetchPriority}
+        data-demo-image="true"
+        onLoad={() => setLoaded(true)}
+        onError={() => {
+          setHasError(true);
+          onBroken?.();
+        }}
+        className={`${className} transition-opacity duration-200 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+      />
+    </>
   );
 }

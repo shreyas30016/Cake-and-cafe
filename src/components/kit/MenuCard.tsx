@@ -6,20 +6,15 @@ import { DemoImage } from './DemoImage';
 export interface MenuCardProps {
   item: MenuItem;
   onSelect?: (item: MenuItem) => void;
+  onBroken?: () => void;
   className?: string;
 }
 
-export function MenuCard({ item, onSelect, className = '' }: MenuCardProps) {
+export function MenuCard({ item, onSelect, onBroken, className = '' }: MenuCardProps) {
   const whatsappHref = buildWhatsAppUrl(
     `Hi 7th Heaven Kankavli! What is the price for ${item.name}?`
   );
   const isVeg = item.diet === 'veg';
-  const iconKind =
-    item.category === 'coffee' || item.category === 'shakes'
-      ? 'drink'
-      : item.category === 'burgers'
-        ? 'food'
-        : 'cake';
 
   return (
     <article
@@ -34,17 +29,15 @@ export function MenuCard({ item, onSelect, className = '' }: MenuCardProps) {
           <DemoImage
             imageKey={item.image}
             label={item.name}
-            iconKind={iconKind}
+            loading="eager"
+            sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw"
+            onBroken={onBroken}
             className="w-full h-full object-cover transition-transform duration-surface-enter ease-out-strong group-hover:scale-105"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-charcoal-card/90 to-transparent"
           />
         </div>
       </button>
 
-      <div className="p-gutter-md sm:p-gutter-lg flex-1 flex flex-col justify-between gap-4">
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
         <button
           type="button"
           onClick={() => onSelect?.(item)}
@@ -76,7 +69,7 @@ export function MenuCard({ item, onSelect, className = '' }: MenuCardProps) {
             href={whatsappHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-brand-orange text-charcoal px-gutter-md py-1.5 font-label text-label-sm interactive-press hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white"
+            className="inline-flex items-center gap-1.5 min-h-[44px] rounded-lg bg-brand-orange text-charcoal px-4 py-2 font-label text-label-sm interactive-press hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white"
           >
             <span>Ask on WhatsApp</span>
           </a>
@@ -84,7 +77,7 @@ export function MenuCard({ item, onSelect, className = '' }: MenuCardProps) {
             type="button"
             onClick={() => onSelect?.(item)}
             aria-label={`View details for ${item.name}`}
-            className="inline-flex items-center justify-center w-8 h-8 rounded-full text-brand-orange hover:bg-charcoal interactive-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+            className="inline-flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg text-brand-orange hover:bg-charcoal interactive-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
           >
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>

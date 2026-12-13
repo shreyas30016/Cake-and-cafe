@@ -4,75 +4,78 @@ import path from 'node:path';
 
 const IMAGES_TS = path.join(process.cwd(), 'src', 'data', 'images.ts');
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
-const MAX_BYTES = 200 * 1024;
+const MAX_BYTES = 150 * 1024;
 
 const content = fs.readFileSync(IMAGES_TS, 'utf8');
 
-// Parse each entry block in DEMO_IMAGES
 const entryRegex =
-  /(\w+):\s*\{[\s\S]*?src:\s*'([^']+)'[\s\S]*?width:\s*(\d+)[\s\S]*?height:\s*(\d+)([\s\S]*?)\}/g;
+  /(\w+):\s*\{[\s\S]*?src:\s*'([^']+)'[\s\S]*?mobileSrc:\s*'([^']+)'[\s\S]*?width:\s*(\d+)[\s\S]*?height:\s*(\d+)[\s\S]*?mobileWidth:\s*(\d+)[\s\S]*?mobileHeight:\s*(\d+)[\s\S]*?\}/g;
 
 const entries = [];
 let match;
 while ((match = entryRegex.exec(content)) !== null) {
-  const [, id, src, widthStr, heightStr, tail] = match;
+  const [, id, src, mobileSrc, w, h, mw, mh] = match;
   entries.push({
     id,
     src,
-    expectedWidth: Number(widthStr),
-    expectedHeight: Number(heightStr),
-    pendingFallback: /pendingFallback:\s*true/.test(tail),
+    mobileSrc,
+    expectedWidth: Number(w),
+    expectedHeight: Number(h),
+    expectedMobileWidth: Number(mw),
+    expectedMobileHeight: Number(mh),
   });
 }
 
 if (entries.length === 0) {
-  console.error('No DEMO_IMAGES entries found in src/data/images.ts');
+  console.error('No DEMO_IMAGES entries parsed from src/data/images.ts');
   process.exit(1);
 }
 
-console.log(`Checking ${entries.length} image(s) from src/data/images.ts...\n`);
+console.log(`Checking ${entries.length} responsive image pair(s) + logo...\n`);
 
 let passed = 0;
-let pendingCount = 0;
 let failed = 0;
 
 for (const entry of entries) {
-  const rel = entry.src.replace(/^\/+/, '');
-  const fullPath = path.join(PUBLIC_DIR, rel);
-
-  if (entry.pendingFallback && !fs.existsSync(fullPath)) {
-    pendingCount++;
-    console.log(`FALLBACK [${entry.id}] ${entry.src} — pending generation (branded gradient fallback active, no 404)`);
-    continue;
-  }
-
-  if (!fs.existsSync(fullPath)) {
-    failed++;
-    console.error(`FAIL [${entry.id}] Missing file: ${fullPath}`);
-    continue;
-  }
-
-  const stat = fs.statSync(fullPath);
-  const meta = await sharp(fullPath).metadata();
-  const issues = [];
-
-  if (meta.width !== entry.expectedWidth || meta.height !== entry.expectedHeight) {
-    issues.push(`expected ${entry.expectedWidth}x${entry.expectedHeight}, got ${meta.width}x${meta.height}`);
-  }
-  if (stat.size >= MAX_BYTES) {
-    issues.push(`size ${(stat.size / 1024).toFixed(1)} KB exceeds 200 KB limit`);
-  }
-
-  if (issues.length > 0) {
-    failed++;
-    console.error(`FAIL [${entry.id}] ${entry.src} — ${issues.join('; ')}`);
-  } else {
-    passed++;
-    console.log(
-      `PASS [${entry.id}] ${entry.src} — ${meta.width}x${meta.height}, ${(stat.size / 1024).toFixed(1)} KB`
-    );
+  for (const variant of [
+    { label: 'desktop', rel: entry.src, w: entry.expectedWidth, h: entry.expectedHeight },
+    { label: 'mobile', rel: entry.mobileSrc, w: entry.expectedMobileWidth, h: entry.expectedMobileHeight },
+  ]) {
+    const fullPath = path.join(PUBLIC_DIR, variant.rel.replace(/^\/+/, ''));
+    if (!fs.existsSync(fullPath)) {
+      failed++;
+      console.error(`FAIL [${entry.id}:${variant.label}] Missing file: ${fullPath}`);
+      continue;
+    }
+    const stat = fs.statSync(fullPath);
+    const meta = await sharp(fullPath).metadata();
+    const issues = [];
+    if (meta.width !== variant.w || meta.height !== variant.h) {
+      issues.push(`expected ${variant.w}x${variant.h}, got ${meta.width}x${meta.height}`);
+    }
+    if (stat.size >= MAX_BYTES) {
+      issues.push(`size ${(stat.size / 1024).toFixed(1)} KB exceeds 150 KB limit`);
+    }
+    if (issues.length > 0) {
+      failed++;
+      console.error(`FAIL [${entry.id}:${variant.label}] ${variant.rel} — ${issues.join('; ')}`);
+    } else {
+      passed++;
+      console.log(`PASS [${entry.id}:${variant.label}] ${variant.rel} — ${meta.width}x${meta.height}, ${(stat.size / 1024).toFixed(1)} KB`);
+    }
   }
 }
 
-console.log(`\nSummary: ${passed} passed, ${pendingCount} pending fallback, ${failed} failed (out of ${entries.length}).`);
+const logoPath = path.join(PUBLIC_DIR, 'assets', 'logo.png');
+if (!fs.existsSync(logoPath)) {
+  failed++;
+  console.error('FAIL [logo] Missing /assets/logo.png');
+} else {
+  const logoStat = fs.statSync(logoPath);
+  const logoMeta = await sharp(logoPath).metadata();
+  passed++;
+  console.log(`PASS [logo] /assets/logo.png — ${logoMeta.width}x${logoMeta.height}, ${(logoStat.size / 1024).toFixed(1)} KB`);
+}
+
+console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

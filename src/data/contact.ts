@@ -2,6 +2,7 @@ export const CONTACT = {
   brandName: '7th Heaven Cafe, Kankavli',
   shortName: '7th Heaven',
   city: 'Kankavli',
+  locationLabel: 'Kankavli, Sindhudurg',
   tagline: 'a slice of happiness',
   phoneDisplay: '9322941144',
   phoneHref: 'tel:+919322941144',
@@ -12,9 +13,9 @@ export const CONTACT = {
   kudalBranchUrl: 'https://www.instagram.com/7th_heaven_kudal/',
   mapsQuery: '7th Heaven Cake Shop Kankavli',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=7th+Heaven+Cake+Shop+Kankavli',
-  address: 'TODO: Add exact shop address & landmark in Kankavli, Sindhudurg',
-  openingHours: 'TODO: Add daily opening & closing hours (e.g., 10:00 AM to 10:30 PM)',
-  openingHoursShort: 'Hours: TODO',
+  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=7th+Heaven+Cake+Shop+Kankavli',
+  address: null as string | null,
+  openingHours: null as string | null,
 } as const;
 
 export function buildWhatsAppUrl(message?: string): string {

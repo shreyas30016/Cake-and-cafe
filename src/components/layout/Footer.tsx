@@ -4,8 +4,8 @@ import { SITE } from '../../data/site';
 
 export function Footer() {
   return (
-    <footer className="bg-charcoal text-cream border-t border-dark-border py-10 pb-24 md:pb-10">
-      <div className="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-wrap items-center justify-between gap-6">
+    <footer className="bg-charcoal text-cream border-t border-dark-border pt-10 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-12">
+      <div className="max-w-7xl mx-auto px-5 flex flex-wrap items-center justify-between gap-6">
         <div className="flex items-center gap-3">
           <img
             src={SITE_ASSETS.logo.src}
@@ -16,10 +16,10 @@ export function Footer() {
             className="w-11 h-11 rounded-full object-cover bg-pure-white border border-brand-orange shrink-0"
           />
           <div>
-            <p className="font-headline text-headline-md text-pure-white leading-none uppercase">
+            <p className="font-headline text-headline-md text-pure-white leading-none">
               {CONTACT.brandName}
             </p>
-            <p className="font-script text-title-md text-brand-orange">
+            <p className="text-[16px] text-cream/85 mt-1">
               {CONTACT.tagline}
             </p>
           </div>
@@ -30,13 +30,13 @@ export function Footer() {
             href={CONTACT.instagramUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-cream hover:text-brand-orange transition-colors duration-state-change"
+            className="min-h-[44px] inline-flex items-center text-cream hover:text-brand-orange transition-colors duration-state-change"
           >
             {CONTACT.instagramHandle}
           </a>
           <a
             href={CONTACT.phoneHref}
-            className="text-brand-orange hover:text-cream transition-colors duration-state-change"
+            className="min-h-[44px] inline-flex items-center text-brand-orange hover:text-cream transition-colors duration-state-change"
           >
             Call: {CONTACT.phoneDisplay}
           </a>

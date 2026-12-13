@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { buildWhatsAppUrl, CONTACT } from '../../data/contact';
 import { SITE_ASSETS } from '../../data/images';
 import { SITE } from '../../data/site';
-import { Button } from '../kit';
+import { Button, WhatsAppIcon } from '../kit';
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -48,8 +48,9 @@ export function Navbar() {
             href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
             target="_blank"
             rel="noreferrer"
-            variant="primary"
+            variant="whatsapp"
             size="md"
+            icon={<WhatsAppIcon className="w-4 h-4" />}
           >
             Order on WhatsApp
           </Button>

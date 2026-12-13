@@ -5,3 +5,4 @@ export { MenuCard } from './MenuCard';
 export { OfferBanner } from './OfferBanner';
 export { PillLabel } from './PillLabel';
 export { SectionHeading } from './SectionHeading';
+export { WhatsAppIcon } from './WhatsAppIcon';

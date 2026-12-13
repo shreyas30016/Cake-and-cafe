@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { MessageCircle, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { CAKE_WEIGHTS, type CakeCatalogItem, type CakeWeightId } from '../../data/builder';
 import { buildWhatsAppUrl } from '../../data/contact';
-import { Button, DemoImage } from '../kit';
+import { Button, DemoImage, WhatsAppIcon } from '../kit';
 
 export interface CakeOrderModalProps {
   cake: CakeCatalogItem | null;
@@ -182,9 +182,9 @@ export function CakeOrderModal({ cake, onClose }: CakeOrderModalProps) {
               href={whatsappHref}
               target="_blank"
               rel="noreferrer"
-              variant="primary"
+              variant="whatsapp"
               size="lg"
-              icon={<MessageCircle className="w-4 h-4" />}
+              icon={<WhatsAppIcon className="w-4 h-4" />}
               className="w-full min-h-[44px]"
             >
               Send on WhatsApp

@@ -1,8 +1,7 @@
-import { MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl } from '../../data/contact';
 import { OFFERS } from '../../data/offers';
 import { SITE } from '../../data/site';
-import { Button, SectionHeading } from '../kit';
+import { Button, SectionHeading, WhatsAppIcon } from '../kit';
 
 export function OffersAndCustomersSection() {
   return (
@@ -26,8 +25,9 @@ export function OffersAndCustomersSection() {
                   href={buildWhatsAppUrl(offer.whatsappMessage)}
                   target="_blank"
                   rel="noreferrer"
-                  variant="primary"
+                  variant="whatsapp"
                   size="sm"
+                  icon={<WhatsAppIcon className="w-4 h-4" />}
                   className="self-start min-h-[44px]"
                 >
                   {offer.ctaLabel}
@@ -49,9 +49,9 @@ export function OffersAndCustomersSection() {
               href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place a home delivery order.')}
               target="_blank"
               rel="noreferrer"
-              variant="primary"
+              variant="whatsapp"
               size="lg"
-              icon={<MessageCircle className="w-4 h-4" />}
+              icon={<WhatsAppIcon className="w-[18px] h-[18px]" />}
               className="w-full sm:w-auto min-h-[46px]"
             >
               {SITE.orderHomeSection.primaryCta}

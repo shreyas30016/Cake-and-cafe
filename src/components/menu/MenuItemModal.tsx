@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { MessageCircle, Phone, X } from 'lucide-react';
+import { Phone, X } from 'lucide-react';
 import { buildWhatsAppUrl, CONTACT } from '../../data/contact';
 import { MENU_CATEGORIES, type MenuItem } from '../../data/menu';
-import { Button, DemoImage } from '../kit';
+import { Button, DemoImage, WhatsAppIcon } from '../kit';
 
 export interface MenuItemModalProps {
   item: MenuItem | null;
@@ -53,7 +53,8 @@ export function MenuItemModal({ item, onClose }: MenuItemModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close item details"
-            className="absolute top-3 right-3 w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg bg-charcoal/90 text-pure-white border border-dark-border flex items-center justify-center interactive-press hover:border-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+            style={{ backgroundColor: 'rgba(30, 21, 18, 0.9)' }}
+            className="absolute top-3 right-3 w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg text-pure-white border border-dark-border flex items-center justify-center interactive-press hover:border-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -99,9 +100,9 @@ export function MenuItemModal({ item, onClose }: MenuItemModalProps) {
               )}
               target="_blank"
               rel="noreferrer"
-              variant="primary"
+              variant="whatsapp"
               size="md"
-              icon={<MessageCircle className="w-4 h-4" />}
+              icon={<WhatsAppIcon className="w-4 h-4" />}
               className="w-full min-h-[44px]"
             >
               Ask on WhatsApp

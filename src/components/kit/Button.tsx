@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'dark' | 'outline-dark';
+type ButtonVariant = 'primary' | 'secondary' | 'dark' | 'outline-dark' | 'whatsapp';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface BaseProps {
@@ -27,6 +27,8 @@ export type ButtonProps = LinkButtonProps | ActionButtonProps;
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     'bg-brand-orange text-charcoal hover:bg-cream focus-visible:ring-2 focus-visible:ring-pure-white',
+  whatsapp:
+    'bg-whatsapp-green text-charcoal font-bold hover:bg-whatsapp-green-hover focus-visible:ring-2 focus-visible:ring-pure-white',
   secondary:
     'border-2 border-pure-white text-pure-white hover:bg-pure-white hover:text-charcoal focus-visible:ring-2 focus-visible:ring-brand-orange',
   dark:

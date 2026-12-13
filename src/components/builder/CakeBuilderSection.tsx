@@ -45,6 +45,7 @@ export function CakeBuilderSection() {
                   imageKey={cake.image}
                   label={cake.name}
                   loading="eager"
+                  fetchPriority="low"
                   sizes="(max-width: 767px) 45vw, (max-width: 1023px) 30vw, 24vw"
                   onBroken={() => markBroken(cake.id)}
                   className="w-full h-full object-cover transition-transform duration-surface-enter ease-out-strong group-hover:scale-105"

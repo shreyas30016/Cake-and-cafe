@@ -23,30 +23,78 @@ export function FindUsSection() {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* 240px Non-scroll-trapping Google Map with Tap-to-Interact Overlay */}
+          {/* 240px Non-scroll-trapping Map Card with Tap-to-Load Interactive Google Map */}
           <div className="lg:col-span-7 relative h-[240px] rounded-lg overflow-hidden border border-cream-border bg-warm-cream shadow-sm">
-            <iframe
-              title="Google Map showing 7th Heaven Cake Shop Kankavli"
-              src={mapEmbedUrl}
-              loading="eager"
-              referrerPolicy="no-referrer-when-downgrade"
-              className={`w-full h-[240px] border-0 ${
-                mapInteractive ? 'pointer-events-auto' : 'pointer-events-none'
-              }`}
-            />
-
-            {!mapInteractive && (
-              <div
-                style={{ backgroundColor: 'rgba(30, 21, 18, 0.25)' }}
-                className="absolute inset-0 flex items-center justify-center p-4"
-              >
-                <button
-                  type="button"
-                  onClick={() => setMapInteractive(true)}
-                  className="min-h-[44px] rounded-lg bg-pure-white text-charcoal border border-cream-border px-4 py-2 font-label text-label-sm shadow-sm interactive-press hover:bg-warm-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+            {mapInteractive ? (
+              <iframe
+                title="Google Map showing 7th Heaven Cake Shop Kankavli"
+                src={mapEmbedUrl}
+                loading="eager"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-[240px] border-0 pointer-events-auto"
+              />
+            ) : (
+              <div className="relative w-full h-[240px] select-none bg-[#F3E6D8]">
+                <svg
+                  viewBox="0 0 600 240"
+                  preserveAspectRatio="xMidYMid slice"
+                  className="w-full h-full"
+                  aria-hidden="true"
                 >
-                  Tap to open map
-                </button>
+                  <rect width="600" height="240" fill="#EFE2D3" />
+                  <path
+                    d="M0 198 Q180 218 360 185 T600 202 L600 240 L0 240 Z"
+                    fill="#DCE7EC"
+                  />
+                  <path d="M168 0 L198 240" stroke="#F6C88F" strokeWidth="14" fill="none" />
+                  <path d="M168 0 L198 240" stroke="#FFF9F2" strokeWidth="4" fill="none" />
+                  <path d="M0 112 Q240 124 600 84" stroke="#FFF9F2" strokeWidth="8" fill="none" />
+                  <path d="M84 0 L72 240" stroke="#FFF9F2" strokeWidth="6" fill="none" />
+                  <path d="M370 0 L345 240" stroke="#FFF9F2" strokeWidth="6" fill="none" />
+                  <path d="M0 54 L600 66" stroke="#E4D3C0" strokeWidth="3" fill="none" />
+                  <path d="M210 156 L510 148" stroke="#E4D3C0" strokeWidth="3" fill="none" />
+                  <rect x="206" y="88" width="94" height="36" rx="6" fill="#E3D1BE" />
+                  <circle cx="222" cy="108" r="7" fill="#FF5A00" />
+                  <circle cx="222" cy="108" r="14" fill="#FF5A00" fillOpacity="0.22" />
+                  <text
+                    x="148"
+                    y="150"
+                    fill="#6E5A4F"
+                    fontSize="12"
+                    fontFamily="sans-serif"
+                    fontWeight="600"
+                  >
+                    NH 66
+                  </text>
+                  <text
+                    x="420"
+                    y="72"
+                    fill="#6E5A4F"
+                    fontSize="14"
+                    fontFamily="sans-serif"
+                    fontWeight="700"
+                  >
+                    Kankavli
+                  </text>
+                </svg>
+
+                <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-pure-white border border-cream-border px-3 py-1 text-charcoal shadow-xs">
+                  <MapPin className="w-3.5 h-3.5 text-brand-orange shrink-0" aria-hidden="true" />
+                  <span className="text-[14px] font-semibold">7th Heaven Cafe, Kankavli</span>
+                </div>
+
+                <div
+                  style={{ backgroundColor: 'rgba(30, 21, 18, 0.14)' }}
+                  className="absolute inset-0 flex items-center justify-center p-4"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setMapInteractive(true)}
+                    className="min-h-[44px] rounded-lg bg-pure-white text-charcoal border border-cream-border px-4 py-2 font-label text-label-sm shadow-sm interactive-press hover:bg-warm-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                  >
+                    Tap to open map
+                  </button>
+                </div>
               </div>
             )}
           </div>

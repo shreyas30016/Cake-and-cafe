@@ -24,15 +24,16 @@ export function DemoImage({
 }: DemoImageProps) {
   const asset = DEMO_IMAGES[imageKey];
   const imgRef = useRef<HTMLImageElement>(null);
-  const [loaded, setLoaded] = useState(false);
+  const isPriorityHigh = fetchPriority === 'high';
+  const [loaded, setLoaded] = useState(isPriorityHigh);
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
     const el = imgRef.current;
-    if (el && el.complete && el.naturalWidth > 0) {
+    if (isPriorityHigh || (el && el.complete && el.naturalWidth > 0)) {
       setLoaded(true);
     }
-  }, [imageKey]);
+  }, [imageKey, isPriorityHigh]);
 
   if (!asset || hasError) {
     return null;
@@ -40,7 +41,7 @@ export function DemoImage({
 
   return (
     <>
-      {!loaded && (
+      {!loaded && !isPriorityHigh && (
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-br from-charcoal-card to-deep-brick/35 animate-pulse"
@@ -55,7 +56,7 @@ export function DemoImage({
         width={asset.width}
         height={asset.height}
         loading={loading}
-        decoding="async"
+        decoding={isPriorityHigh ? 'sync' : 'async'}
         fetchPriority={fetchPriority}
         data-demo-image="true"
         onLoad={() => setLoaded(true)}
@@ -63,7 +64,11 @@ export function DemoImage({
           setHasError(true);
           onBroken?.();
         }}
-        className={`${className} transition-opacity duration-200 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+        className={
+          isPriorityHigh
+            ? className
+            : `${className} transition-opacity duration-200 ${loaded ? 'opacity-100' : 'opacity-0'}`
+        }
       />
     </>
   );

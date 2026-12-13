@@ -1,0 +1,133 @@
+:root {
+  /* Core Brand Colors */
+  --color-brand-orange: #FF5A00;
+  --color-deep-brick: #B5452B;
+  --color-cream: #FFF4E8;
+  --color-charcoal: #1E1512;
+  --color-charcoal-card: #2A1E1A;
+  --color-pure-white: #FFFFFF;
+  --color-warm-cream: #F5E6D3;
+  --color-cream-border: #E6D2BC;
+  --color-dark-border: #3D2B24;
+  --color-veg-green: #15803D;
+  --color-nonveg-red: #B91C1C;
+
+  /* Light Semantic Tokens */
+  --color-light-primary: #FF5A00;
+  --color-light-on-primary: #1E1512;
+  --color-light-primary-container: #FFF4E8;
+  --color-light-on-primary-container: #1E1512;
+  --color-light-secondary: #B5452B;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #F5E6D3;
+  --color-light-on-secondary-container: #1E1512;
+  --color-light-surface: #FFF4E8;
+  --color-light-surface-container-low: #F5E6D3;
+  --color-light-surface-container: #FFF4E8;
+  --color-light-surface-container-high: #FFFFFF;
+  --color-light-on-surface: #1E1512;
+  --color-light-on-surface-variant: #443733;
+  --color-light-outline: #75584D;
+  --color-light-outline-variant: #E6D2BC;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+
+  /* Dark Semantic Tokens */
+  --color-dark-primary: #FF5A00;
+  --color-dark-on-primary: #1E1512;
+  --color-dark-primary-container: #2A1E1A;
+  --color-dark-on-primary-container: #FFF4E8;
+  --color-dark-secondary: #B5452B;
+  --color-dark-on-secondary: #FFFFFF;
+  --color-dark-surface: #1E1512;
+  --color-dark-surface-container-low: #231916;
+  --color-dark-surface-container: #2A1E1A;
+  --color-dark-on-surface: #FFFFFF;
+  --color-dark-on-surface-variant: #FFF4E8;
+  --color-dark-outline: #827470;
+  --color-dark-outline-variant: #3D2B24;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+
+  /* Atmospheric Glow & Bulb Tokens */
+  --color-bulb-core: #FCD34D;
+  --color-bulb-glow-inner: rgba(255, 200, 80, 0.36);
+  --color-bulb-glow-mid: rgba(255, 90, 0, 0.14);
+  --color-bulb-glow-edge: rgba(30, 21, 18, 0);
+
+  /* Typography (Minimum 16px body, minimum 14px labels) */
+  --font-display: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
+  --font-headline: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
+  --font-script: 'Kaushan Script', cursive, sans-serif;
+  --font-body: 'DM Sans', 'DM Sans Fallback', sans-serif;
+
+  --text-display-xl: 76px;
+  --lh-display-xl: 74px;
+  --ls-display-xl: -0.5px;
+
+  --text-display-xl-mobile: 42px;
+  --lh-display-xl-mobile: 42px;
+  --ls-display-xl-mobile: -0.25px;
+
+  --text-headline-lg: 48px;
+  --lh-headline-lg: 50px;
+  --ls-headline-lg: -0.25px;
+
+  --text-headline-lg-mobile: 32px;
+  --lh-headline-lg-mobile: 34px;
+
+  --text-headline-md: 30px;
+  --lh-headline-md: 34px;
+
+  --text-script-accent: 36px;
+  --lh-script-accent: 44px;
+
+  --text-title-md: 20px;
+  --lh-title-md: 26px;
+
+  --text-body-md: 16px;
+  --lh-body-md: 24px;
+
+  --text-body-sm: 16px;
+  --lh-body-sm: 22px;
+
+  --text-label-lg: 14px;
+  --lh-label-lg: 20px;
+
+  --text-label-sm: 14px;
+  --lh-label-sm: 18px;
+
+  /* Spacing */
+  --space-gutter-xs: 4px;
+  --space-gutter-sm: 8px;
+  --space-gutter-md: 16px;
+  --space-gutter-lg: 24px;
+  --space-gutter-xl: 32px;
+  --space-section: 64px;
+  --space-page-margin: 16px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-default: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --duration-state-change: 150ms;
+  --duration-surface-enter: 320ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Elevation & Glow Shadows */
+  --shadow-orange-glow-sm: 0 0 20px rgba(255, 90, 0, 0.35);
+  --shadow-orange-glow-md: 0 0 26px rgba(255, 90, 0, 0.38);
+  --shadow-orange-glow-lg: 0 0 72px rgba(255, 90, 0, 0.55);
+  --shadow-card-hover: 0 0 24px rgba(255, 90, 0, 0.25);
+  --shadow-photo-frame: 0 18px 36px rgba(0, 0, 0, 0.42);
+  --shadow-builder-card: 0 20px 48px rgba(30, 21, 18, 0.12);
+  --shadow-cake-drop: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.65));
+  --shadow-bulb: 0 0 24px rgba(255, 200, 80, 0.95);
+}

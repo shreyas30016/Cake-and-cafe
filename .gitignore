@@ -1,0 +1,8 @@
+node_modules/
+dist/
+reference/
+reference-images/
+design/
+scratch/
+.env
+.env.*

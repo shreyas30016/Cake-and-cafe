@@ -1,0 +1,149 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial'), local('Roboto'), local('Segoe UI');
+  size-adjust: 74%;
+  ascent-override: 98%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial'), local('Roboto'), local('Segoe UI');
+  size-adjust: 99%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    background-color: var(--color-charcoal);
+    color: var(--color-pure-white);
+  }
+
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+    background-color: var(--color-charcoal);
+    color: var(--color-pure-white);
+    font-family: var(--font-body);
+  }
+
+  button,
+  a,
+  [role='button'],
+  [role='tab'] {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+.bulb-glow {
+  background: radial-gradient(
+    circle,
+    var(--color-bulb-glow-inner) 0%,
+    var(--color-bulb-glow-mid) 42%,
+    var(--color-bulb-glow-edge) 72%
+  );
+}
+
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.interactive-press {
+  transition:
+    transform var(--duration-state-change) var(--ease-out),
+    background-color var(--duration-state-change) var(--ease-out),
+    color var(--duration-state-change) var(--ease-out),
+    border-color var(--duration-state-change) var(--ease-out),
+    box-shadow var(--duration-state-change) var(--ease-out);
+}
+
+.interactive-press:active {
+  transform: scale(0.97);
+}
+
+.hero-cake-shadow {
+  filter: var(--shadow-cake-drop);
+}
+
+@keyframes bulbFlicker {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.58;
+    transform: scale(0.95);
+  }
+}
+
+.bulb-flicker {
+  animation: bulbFlicker 2.8s ease-in-out infinite;
+}
+
+@keyframes logoIntroFade {
+  0% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes logoIntroScale {
+  0% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+.logo-intro-fade {
+  animation: logoIntroFade 0.52s var(--ease-out) forwards;
+}
+
+.logo-intro-scale {
+  animation: logoIntroScale 0.45s var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bulb-flicker,
+  .logo-intro-fade,
+  .logo-intro-scale {
+    animation: none;
+  }
+}

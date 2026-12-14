@@ -53,7 +53,7 @@ export function HeroMarqueeStrip() {
   return (
     <div
       aria-label="Popular cafe highlights"
-      className="overflow-hidden border-y border-brand-orange bg-deep-brick py-2.5"
+      className="hidden md:block overflow-hidden border-y border-brand-orange bg-deep-brick py-2.5"
     >
       <div className="animate-marquee items-center gap-7 whitespace-nowrap">
         {[...MARQUEE_HIGHLIGHTS, ...MARQUEE_HIGHLIGHTS, ...MARQUEE_HIGHLIGHTS].map((item, idx) => (

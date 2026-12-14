@@ -4,12 +4,12 @@ import { Button, DemoImage, WhatsAppIcon } from '../kit';
 
 export function HeroSection() {
   return (
-    <section
-      id="hero"
-      className="relative overflow-hidden bg-charcoal"
-    >
-      {/* Subtle warm ambient cafe brick-wall texture + radial orange glow */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.14]">
+    <section id="hero" className="relative overflow-hidden bg-charcoal">
+      {/* Desktop-only ambient brick backdrop & radial orange glow */}
+      <div
+        aria-hidden="true"
+        className="hidden md:block pointer-events-none absolute inset-0 opacity-[0.14]"
+      >
         <DemoImage
           imageKey="ambienceBrickWall"
           altOverride=""
@@ -20,119 +20,83 @@ export function HeroSection() {
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="hidden md:block pointer-events-none absolute inset-0"
         style={{
           background:
             'radial-gradient(circle at 65% 42%, rgba(255,90,0,0.16) 0%, rgba(181,69,43,0.10) 42%, rgba(30,21,18,0.92) 78%)',
         }}
       />
 
-      {/* MOBILE HERO (< 768px): Matching Stitch Mobile Mockup */}
-      <div className="relative z-10 md:hidden px-5 pt-4 pb-6 flex flex-col items-start text-left">
-        {/* Location Pill */}
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-brand-orange text-charcoal px-3 py-1 text-[13px] font-bold tracking-wide">
-          <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          <span>Kankavli · Fresh Bakery &amp; Cafe</span>
-        </div>
-
-        {/* Condensed Two-Line Display Headline */}
-        <h1 className="mt-3 font-headline font-extrabold uppercase text-[42px] leading-[0.98] tracking-normal text-pure-white">
-          <span className="block">CAKES. BURGERS.</span>
-          <span className="block text-brand-orange">COZY VIBES.</span>
-        </h1>
-
-        {/* Script Tagline */}
-        <p className="mt-1.5 font-script text-[24px] leading-tight text-brand-orange">
-          {CONTACT.tagline}
-        </p>
-
-        {/* Subtext */}
-        <p className="mt-2 text-[15px] leading-snug text-cream">
-          Fresh cakes, crispy burgers, and thick shakes. Home delivery in {CONTACT.city}.
-        </p>
-
-        {/* Centerpiece Cake Photo Card with Bottom Overlay Pill */}
-        <div className="relative mt-4 w-full h-[184px] rounded-[20px] overflow-hidden border border-dark-border bg-charcoal-card shadow-xl">
+      {/* MOBILE HERO (< 768px): Clean Luxury Cafe Presentation — Full-width Cake + Solid Charcoal Panel */}
+      <div className="md:hidden flex flex-col bg-charcoal">
+        {/* Top Hero Photo: Clean, bright, uncropped, zero badges/text over frosting */}
+        <div className="relative w-full h-[38svh] min-h-[260px] max-h-[360px] rounded-b-[28px] overflow-hidden bg-charcoal-card">
           <DemoImage
             imageKey="heroCake"
             label="Signature 3-tier celebration cake"
             loading="eager"
             fetchPriority="high"
-            sizes="92vw"
+            sizes="100vw"
             className="w-full h-full object-cover object-center"
           />
-          <div
-            className="absolute inset-x-3 bottom-2.5 rounded-xl px-3.5 py-2 text-[14px] font-semibold text-cream border border-dark-border text-center"
-            style={{ backgroundColor: 'rgba(22, 15, 13, 0.84)' }}
+        </div>
+
+        {/* Bottom Copy & Action Panel */}
+        <div className="px-6 pt-5 pb-6 bg-charcoal flex flex-col items-start text-left">
+          <h1 className="font-headline font-extrabold uppercase text-[38px] sm:text-[42px] leading-[1.02] tracking-normal text-pure-white">
+            CAKES, BURGERS &amp; <span className="text-brand-orange">COZY VIBES</span>
+          </h1>
+
+          <p className="mt-1 font-script text-[24px] leading-tight text-brand-orange">
+            {CONTACT.tagline}
+          </p>
+
+          <p
+            className="mt-2 text-[15px] leading-snug"
+            style={{ color: 'rgba(255, 244, 232, 0.88)' }}
           >
-            Custom Cakes · Made Fresh to Order
+            Celebration cakes, crispy burgers and thick shakes with home delivery in {CONTACT.city}.
+          </p>
+
+          <div className="mt-4 flex flex-col gap-2.5 w-full">
+            <Button
+              href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
+              target="_blank"
+              rel="noreferrer"
+              variant="whatsapp"
+              size="lg"
+              icon={<WhatsAppIcon className="w-[18px] h-[18px]" />}
+              className="w-full h-[50px] min-h-[50px] rounded-xl text-[16px] px-5 py-0"
+            >
+              Order on WhatsApp
+            </Button>
+            <Button
+              href="#menu"
+              variant="secondary"
+              size="lg"
+              style={{ borderColor: 'rgba(255, 244, 232, 0.35)' }}
+              className="w-full h-[48px] min-h-[48px] rounded-xl text-[15px] px-5 py-0"
+            >
+              Explore Menu
+            </Button>
           </div>
-        </div>
 
-        {/* Two Side-by-Side Mini Feature Cards */}
-        <div className="mt-3 grid grid-cols-2 gap-2.5 w-full">
-          <a
-            href="#menu"
-            className="rounded-xl bg-charcoal-card border border-dark-border p-2 flex items-center gap-2 min-w-0 hover:border-brand-orange transition-colors"
+          <p
+            className="mt-3.5 text-[14px] leading-snug"
+            style={{ color: 'rgba(255, 244, 232, 0.78)' }}
           >
-            <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-charcoal">
-              <DemoImage
-                imageKey="burgerFries"
-                label="Burgers & Fries"
-                loading="eager"
-                sizes="64px"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <span className="text-[13px] font-semibold text-pure-white leading-tight">
-              Burgers &amp; Fries
-            </span>
-          </a>
-
-          <a
-            href="#menu"
-            className="rounded-xl bg-charcoal-card border border-dark-border p-2 flex items-center gap-2 min-w-0 hover:border-brand-orange transition-colors"
-          >
-            <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-charcoal">
-              <DemoImage
-                imageKey="peachIcedTea"
-                label="Iced Teas & Shakes"
-                loading="eager"
-                sizes="64px"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <span className="text-[13px] font-semibold text-pure-white leading-tight">
-              Iced Teas &amp; Shakes
-            </span>
-          </a>
-        </div>
-
-        {/* Stacked / Paired Rounded Pill Buttons */}
-        <div className="mt-3.5 grid grid-cols-2 gap-2.5 w-full">
-          <Button
-            href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
-            target="_blank"
-            rel="noreferrer"
-            variant="whatsapp"
-            size="md"
-            icon={<WhatsAppIcon className="w-4 h-4" />}
-            className="rounded-full min-h-[48px] text-[14px] px-3"
-          >
-            Order Now
-          </Button>
-          <Button
-            href="#menu"
-            variant="secondary"
-            size="md"
-            className="rounded-full min-h-[48px] text-[14px] px-3 bg-charcoal-card"
-          >
-            Explore Menu
-          </Button>
+            <a
+              href={CONTACT.phoneHref}
+              className="font-semibold text-pure-white underline decoration-brand-orange decoration-2 underline-offset-4 hover:text-brand-orange"
+            >
+              Call {CONTACT.phoneDisplay}
+            </a>{' '}
+            · Home delivery in {CONTACT.city}
+          </p>
         </div>
       </div>
 
-      {/* DESKTOP HERO (>= 768px): Matching Stitch Desktop Split Collage */}
+      {/* DESKTOP HERO (>= 768px): Stitch Desktop Split Collage */}
       <div className="relative z-10 hidden md:flex items-center min-h-[calc(100vh-104px)] max-h-[760px] py-10">
         <div className="max-w-[1200px] mx-auto w-full px-6 grid grid-cols-12 items-center gap-10">
           {/* Left Column */}
@@ -195,7 +159,6 @@ export function HeroSection() {
 
           {/* Right Column: Main Rounded Cake Showcase + Floating Corner Mini-Cards */}
           <div className="col-span-6 relative px-6 py-4">
-            {/* Warm subtle orange glow */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-2 rounded-[36px] blur-2xl"
@@ -220,7 +183,6 @@ export function HeroSection() {
                   className="w-full h-full object-cover object-center"
                 />
 
-                {/* Bottom-Right Overlay Caption Card */}
                 <div
                   className="absolute bottom-4 right-4 rounded-xl px-4 py-2.5 border border-dark-border shadow-lg"
                   style={{ backgroundColor: 'rgba(22, 15, 13, 0.88)' }}
@@ -234,7 +196,7 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Top-Right Floating Mini-Card: Iced Teas & Shakes */}
+              {/* Top-Right Floating Mini-Card */}
               <a
                 href="#menu"
                 className="animate-float-up absolute -top-5 -right-5 z-10 w-[148px] rounded-[18px] bg-charcoal-card border border-dark-border p-1.5 shadow-2xl hover:border-brand-orange transition-colors"
@@ -253,7 +215,7 @@ export function HeroSection() {
                 </span>
               </a>
 
-              {/* Bottom-Left Floating Mini-Card: Burgers & Fast Food */}
+              {/* Bottom-Left Floating Mini-Card */}
               <a
                 href="#menu"
                 className="animate-float-down absolute -bottom-5 -left-5 z-10 w-[158px] rounded-[18px] bg-charcoal-card border border-dark-border p-1.5 shadow-2xl hover:border-brand-orange transition-colors"

@@ -58,27 +58,17 @@ export function Navbar() {
           </Button>
         </nav>
 
-        {/* Mobile Right: Orange Pill CTA + Hamburger Toggle */}
-        <div className="flex md:hidden items-center gap-2">
-          <a
-            href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center rounded-full bg-brand-orange text-charcoal font-bold text-[14px] px-3.5 min-h-[38px] interactive-press"
-          >
-            Order Now
-          </a>
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-lg border border-dark-border bg-charcoal-card text-pure-white flex items-center justify-center interactive-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
-          >
-            {menuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
-          </button>
-        </div>
+        {/* Mobile Compact Hamburger Toggle */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav-drawer"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="md:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg border border-dark-border bg-charcoal-card text-pure-white flex items-center justify-center interactive-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+        >
+          {menuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+        </button>
       </div>
 
       {/* Mobile Collapsible Menu */}

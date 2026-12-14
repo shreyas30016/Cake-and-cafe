@@ -73,9 +73,9 @@ export function HeroSection() {
         <div className="mt-3 grid grid-cols-2 gap-2.5 w-full">
           <a
             href="#menu"
-            className="rounded-xl bg-charcoal-card border border-dark-border p-2 flex items-center gap-2.5 min-w-0 hover:border-brand-orange transition-colors"
+            className="rounded-xl bg-charcoal-card border border-dark-border p-2 flex items-center gap-2 min-w-0 hover:border-brand-orange transition-colors"
           >
-            <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-charcoal">
+            <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-charcoal">
               <DemoImage
                 imageKey="burgerFries"
                 label="Burgers & Fries"
@@ -84,16 +84,16 @@ export function HeroSection() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <span className="text-[14px] font-semibold text-pure-white leading-tight truncate">
+            <span className="text-[13px] font-semibold text-pure-white leading-tight">
               Burgers &amp; Fries
             </span>
           </a>
 
           <a
             href="#menu"
-            className="rounded-xl bg-charcoal-card border border-dark-border p-2 flex items-center gap-2.5 min-w-0 hover:border-brand-orange transition-colors"
+            className="rounded-xl bg-charcoal-card border border-dark-border p-2 flex items-center gap-2 min-w-0 hover:border-brand-orange transition-colors"
           >
-            <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-charcoal">
+            <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-charcoal">
               <DemoImage
                 imageKey="peachIcedTea"
                 label="Iced Teas & Shakes"
@@ -102,7 +102,7 @@ export function HeroSection() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <span className="text-[14px] font-semibold text-pure-white leading-tight truncate">
+            <span className="text-[13px] font-semibold text-pure-white leading-tight">
               Iced Teas &amp; Shakes
             </span>
           </a>

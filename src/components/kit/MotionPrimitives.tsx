@@ -1,32 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-interface AnimatedHeadlineProps {
-  words: Array<{ text: string; accent?: boolean }>;
-  className?: string;
-}
-
-export function AnimatedHeadlineWords({ words, className = '' }: AnimatedHeadlineProps) {
-  return (
-    <h1 className={className}>
-      {words.map((word, idx) => (
-        <span
-          key={`${word.text}-${idx}`}
-          className="inline-block overflow-hidden align-top mr-[0.22em] last:mr-0"
-        >
-          <span
-            style={{ animationDelay: `${Math.min(idx * 40, 160)}ms` }}
-            className={`inline-block animate-headline-word ${
-              word.accent ? 'text-brand-orange' : ''
-            }`}
-          >
-            {word.text}
-          </span>
-        </span>
-      ))}
-    </h1>
-  );
-}
-
 interface RevealBlockProps {
   children: ReactNode;
   className?: string;
@@ -69,29 +42,27 @@ export function RevealBlock({ children, className = '' }: RevealBlockProps) {
 }
 
 const MARQUEE_HIGHLIGHTS = [
-  'Red Velvet Cake',
-  'Chocolate Truffle',
-  'Custom Birthday Cakes',
-  'Crispy Burgers & Fries',
-  'Peach Iced Tea',
-  'Thick Chocolate Shake',
-  'Home Delivery in Kankavli',
+  'FRESH CUSTOM CAKES',
+  'CRISPY BURGERS & FRIES',
+  'THICK CHOCOLATE SHAKES',
+  'BRICK-WALL COZY EVENINGS',
+  'HOME DELIVERY IN KANKAVLI',
 ];
 
 export function HeroMarqueeStrip() {
   return (
     <div
       aria-label="Popular cafe highlights"
-      className="overflow-hidden border-y border-dark-border bg-charcoal-card py-3"
+      className="overflow-hidden border-y border-brand-orange bg-deep-brick py-2.5"
     >
-      <div className="animate-marquee items-center gap-8 whitespace-nowrap">
-        {[...MARQUEE_HIGHLIGHTS, ...MARQUEE_HIGHLIGHTS].map((item, idx) => (
+      <div className="animate-marquee items-center gap-7 whitespace-nowrap">
+        {[...MARQUEE_HIGHLIGHTS, ...MARQUEE_HIGHLIGHTS, ...MARQUEE_HIGHLIGHTS].map((item, idx) => (
           <span
             key={`${item}-${idx}`}
-            className="inline-flex items-center gap-8 font-label text-label-sm font-medium text-cream"
+            className="inline-flex items-center gap-7 font-headline text-[17px] md:text-[19px] font-bold tracking-wide text-pure-white"
           >
             <span>{item}</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-cream" aria-hidden="true" />
           </span>
         ))}
       </div>

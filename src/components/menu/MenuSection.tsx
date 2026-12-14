@@ -51,44 +51,43 @@ export function MenuSection({ activeCategory, onChangeCategory }: MenuSectionPro
   return (
     <section
       id="menu"
-      className="relative overflow-x-clip scroll-mt-16 md:scroll-mt-20 bg-charcoal py-12 border-t border-dark-border"
+      className="relative overflow-x-clip scroll-mt-14 md:scroll-mt-[72px] bg-charcoal py-12 md:py-24 border-t border-dark-border"
     >
-      <div className="max-w-7xl mx-auto px-5 flex flex-col gap-6 md:gap-8 min-w-0">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-6 flex flex-col gap-6 md:gap-8 min-w-0">
         <SectionHeading
           title={SITE.menuSection.heading}
           subtitle={SITE.menuSection.subheading}
-          rightSlot={
-            <div
-              role="tablist"
-              aria-label="Menu categories"
-              className="flex flex-wrap items-center gap-2 lg:justify-end"
-            >
-              {ALL_TABS.map((tab, idx) => {
-                const isSelected = activeCategory === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    id={`menu-tab-${tab.id}`}
-                    role="tab"
-                    type="button"
-                    tabIndex={isSelected ? 0 : -1}
-                    aria-selected={isSelected}
-                    onClick={() => onChangeCategory(tab.id)}
-                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                    className={`shrink-0 min-h-[44px] rounded-full px-4 py-2 font-label text-label-sm interactive-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
-                      isSelected
-                        ? 'bg-brand-orange text-charcoal'
-                        : 'bg-charcoal-card text-cream border border-dark-border hover:border-brand-orange'
-                    }`}
-                  >
-                    <span className="sm:hidden">{tab.shortLabel}</span>
-                    <span className="hidden sm:inline">{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          }
         />
+
+        <div
+          role="tablist"
+          aria-label="Menu categories"
+          className="flex flex-wrap items-center gap-2"
+        >
+          {ALL_TABS.map((tab, idx) => {
+            const isSelected = activeCategory === tab.id;
+            return (
+              <button
+                key={tab.id}
+                id={`menu-tab-${tab.id}`}
+                role="tab"
+                type="button"
+                tabIndex={isSelected ? 0 : -1}
+                aria-selected={isSelected}
+                onClick={() => onChangeCategory(tab.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                className={`shrink-0 min-h-[44px] rounded-full px-4 py-2 font-label text-label-sm interactive-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
+                  isSelected
+                    ? 'bg-brand-orange text-charcoal'
+                    : 'bg-charcoal-card text-cream border border-dark-border hover:border-brand-orange'
+                }`}
+              >
+                <span className="sm:hidden">{tab.shortLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
 
         <div
           key={activeCategory}

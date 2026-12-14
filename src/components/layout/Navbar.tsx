@@ -10,18 +10,19 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-charcoal border-b border-dark-border">
-      <div className="max-w-7xl mx-auto px-5 py-2.5 md:py-3.5 flex items-center justify-between gap-4">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-6 h-[56px] md:h-[72px] flex items-center justify-between gap-4">
+        {/* Left: Real Logo + Name */}
         <a
           href="#top"
-          onClick={() => setMenuOpen(false)}
-          className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-full"
+          className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-lg"
         >
           <img
             src={SITE_ASSETS.logo.src}
             alt={SITE_ASSETS.logo.alt}
             width={SITE_ASSETS.logo.width}
             height={SITE_ASSETS.logo.height}
-            className="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover bg-pure-white border border-brand-orange shrink-0"
+            loading="eager"
+            className="w-9 h-9 md:w-11 md:h-11 rounded-full object-cover bg-pure-white border border-brand-orange shrink-0"
           />
           <div>
             <span className="block font-headline text-title-md md:text-headline-md text-pure-white leading-none">
@@ -33,7 +34,7 @@ export function Navbar() {
           </div>
         </a>
 
-        {/* Desktop Links + CTA */}
+        {/* Desktop Links + Single Orange WhatsApp Button */}
         <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
           {SITE.navLinks.map((link) => (
             <a
@@ -56,7 +57,7 @@ export function Navbar() {
           </Button>
         </nav>
 
-        {/* Mobile Hamburger Toggle (no Order Now button on mobile) */}
+        {/* Mobile Compact Hamburger Toggle */}
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}

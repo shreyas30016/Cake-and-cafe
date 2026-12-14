@@ -20,8 +20,6 @@ const config: Config = {
         'dark-border': 'var(--color-dark-border)',
         'veg-green': 'var(--color-veg-green)',
         'nonveg-red': 'var(--color-nonveg-red)',
-        'whatsapp-green': 'var(--color-whatsapp-green)',
-        'whatsapp-green-hover': 'var(--color-whatsapp-green-hover)',
         'bulb-core': 'var(--color-bulb-core)',
         'light-primary': 'var(--color-light-primary)',
         'light-on-primary': 'var(--color-light-on-primary)',

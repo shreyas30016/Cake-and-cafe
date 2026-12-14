@@ -4,8 +4,8 @@ import { SITE } from '../../data/site';
 
 export function Footer() {
   return (
-    <footer className="bg-charcoal text-cream border-t border-dark-border pt-10 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-12">
-      <div className="max-w-7xl mx-auto px-5 flex flex-wrap items-center justify-between gap-6">
+    <footer className="bg-charcoal text-cream border-t border-dark-border pt-10 md:py-16 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-16">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-6 flex flex-wrap items-center justify-between gap-6">
         <div className="flex items-center gap-3">
           <img
             src={SITE_ASSETS.logo.src}

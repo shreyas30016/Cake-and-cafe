@@ -7,9 +7,9 @@ export function OffersAndCustomersSection() {
   return (
     <section
       id="offers"
-      className="scroll-mt-16 md:scroll-mt-20 bg-warm-cream text-charcoal py-12 border-t border-cream-border"
+      className="scroll-mt-14 md:scroll-mt-[72px] bg-warm-cream text-charcoal py-12 md:py-24 border-t border-cream-border"
     >
-      <div className="max-w-7xl mx-auto px-5 flex flex-col gap-6 min-w-0">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-6 flex flex-col gap-6 min-w-0">
         {OFFERS.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-6 border-b border-cream-border">
             {OFFERS.map((offer) => (

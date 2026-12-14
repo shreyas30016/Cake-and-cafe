@@ -24,16 +24,16 @@ export function CakeBuilderSection() {
   return (
     <section
       id="builder"
-      className="scroll-mt-16 md:scroll-mt-20 bg-cream text-charcoal py-12 overflow-x-clip border-t border-cream-border"
+      className="scroll-mt-14 md:scroll-mt-[72px] bg-cream text-charcoal py-12 md:py-24 overflow-x-clip border-t border-cream-border"
     >
-      <div className="max-w-7xl mx-auto px-5 flex flex-col gap-6 min-w-0">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-6 flex flex-col gap-6 md:gap-8 min-w-0">
         <SectionHeading
           tone="light"
           title={SITE.builderSection.heading}
           subtitle={SITE.builderSection.description}
         />
 
-        {/* 2-column grid on mobile, 3-4 columns on desktop (no arrows, no swiping) */}
+        {/* 2-column grid on mobile, 4 columns on desktop (no carousel, lazy loaded) */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
           {visibleCakes.map((cake) => (
             <article
@@ -44,7 +44,7 @@ export function CakeBuilderSection() {
                 <DemoImage
                   imageKey={cake.image}
                   label={cake.name}
-                  loading="eager"
+                  loading="lazy"
                   fetchPriority="low"
                   sizes="(max-width: 767px) 45vw, (max-width: 1023px) 30vw, 24vw"
                   onBroken={() => markBroken(cake.id)}

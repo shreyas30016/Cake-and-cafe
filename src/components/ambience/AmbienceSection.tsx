@@ -71,29 +71,29 @@ export function AmbienceSection() {
   return (
     <section
       id="ambience"
-      className="scroll-mt-16 md:scroll-mt-20 bg-charcoal text-cream py-12 border-t border-dark-border overflow-x-clip"
+      className="scroll-mt-14 md:scroll-mt-[72px] bg-charcoal text-cream py-12 md:py-24 border-t border-dark-border overflow-x-clip"
     >
-      <div className="max-w-7xl mx-auto px-5 flex flex-col gap-6 min-w-0">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-6 flex flex-col gap-6 md:gap-8 min-w-0">
         <SectionHeading title={SITE.ambienceSection.heading} />
 
-        {/* Horizontal swipe row (~80% screen width on phones so next photo peeks) */}
+        {/* Mobile / Tablet horizontal swipe row (~80% screen width on phones) */}
         <div
           ref={trackRef}
           onScroll={handleScroll}
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory touch-pan-x pb-1 min-w-0 max-w-full"
+          className="flex lg:hidden gap-4 overflow-x-auto snap-x snap-mandatory touch-pan-x pb-1 min-w-0 max-w-full"
           style={{ scrollbarWidth: 'none' }}
         >
           {visiblePhotos.map((slide) => (
             <figure
               key={slide.id}
-              className="snap-start shrink-0 w-[80%] sm:w-[48%] lg:w-[32%] rounded-lg overflow-hidden bg-charcoal-card border border-dark-border flex flex-col"
+              className="snap-start shrink-0 w-[80%] sm:w-[48%] rounded-lg overflow-hidden bg-charcoal-card border border-dark-border flex flex-col"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-charcoal">
                 <DemoImage
                   imageKey={slide.imageKey}
                   label={slide.caption}
                   loading="eager"
-                  sizes="(max-width: 639px) 80vw, (max-width: 1023px) 48vw, 32vw"
+                  sizes="(max-width: 639px) 80vw, 48vw"
                   onBroken={() => markBroken(slide.id)}
                   className="w-full h-full object-cover"
                 />
@@ -104,6 +104,34 @@ export function AmbienceSection() {
             </figure>
           ))}
         </div>
+
+        {/* Desktop 3-Photo Bento Gallery: 1 large left spanning 2 rows, 2 stacked right */}
+        {visiblePhotos.length > 0 && (
+          <div className="hidden lg:grid grid-cols-12 grid-rows-2 gap-5 h-[520px]">
+            {visiblePhotos.map((slide, idx) => (
+              <figure
+                key={`desktop-${slide.id}`}
+                className={`rounded-lg overflow-hidden bg-charcoal-card border border-dark-border flex flex-col ${
+                  idx === 0 ? 'col-span-7 row-span-2' : 'col-span-5 row-span-1'
+                }`}
+              >
+                <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-charcoal">
+                  <DemoImage
+                    imageKey={slide.imageKey}
+                    label={slide.caption}
+                    loading="lazy"
+                    sizes={idx === 0 ? '58vw' : '40vw'}
+                    onBroken={() => markBroken(slide.id)}
+                    className="w-full h-full object-cover transition-transform duration-surface-enter ease-out-strong hover:scale-105"
+                  />
+                </div>
+                <figcaption className="px-5 py-3.5 text-[16px] font-medium text-cream leading-snug bg-charcoal-card border-t border-dark-border">
+                  {slide.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
 
         {/* Pagination Dots */}
         {visiblePhotos.length > 1 && (

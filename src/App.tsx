@@ -3,7 +3,7 @@ import { AmbienceSection } from './components/ambience/AmbienceSection';
 import { CakeBuilderSection } from './components/builder/CakeBuilderSection';
 import { FindUsSection } from './components/findus/FindUsSection';
 import { HeroSection } from './components/hero/HeroSection';
-import { ActionBar, HeroMarqueeStrip, OfferBanner, RevealBlock } from './components/kit';
+import { ActionBar, RevealBlock } from './components/kit';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { MenuSection } from './components/menu/MenuSection';
@@ -22,12 +22,10 @@ export default function App() {
         Skip to main content
       </a>
 
-      <OfferBanner />
       <Navbar />
 
       <main id="main-content" className="flex-1 flex flex-col">
         <HeroSection />
-        <HeroMarqueeStrip />
         <RevealBlock>
           <MenuSection
             activeCategory={activeCategory}

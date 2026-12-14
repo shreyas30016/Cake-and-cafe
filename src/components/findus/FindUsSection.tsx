@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Clock, ExternalLink, Instagram, MapPin, Navigation, Phone } from 'lucide-react';
-import { CONTACT } from '../../data/contact';
-import { Button, SectionHeading } from '../kit';
+import { buildWhatsAppUrl, CONTACT } from '../../data/contact';
+import { Button, SectionHeading, WhatsAppIcon } from '../kit';
 
 export function FindUsSection() {
   const [mapInteractive, setMapInteractive] = useState(false);
@@ -13,28 +13,28 @@ export function FindUsSection() {
   return (
     <section
       id="find-us"
-      className="scroll-mt-16 md:scroll-mt-20 bg-cream text-charcoal py-12 border-t border-cream-border"
+      className="scroll-mt-14 md:scroll-mt-[72px] bg-cream text-charcoal py-12 md:py-24 border-t border-cream-border"
     >
-      <div className="max-w-7xl mx-auto px-5 flex flex-col gap-6 md:gap-8">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-6 flex flex-col gap-6 md:gap-8">
         <SectionHeading
           tone="light"
           title="Find Us"
           subtitle="Visit our cafe in Kankavli or call us for home delivery."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* 240px Non-scroll-trapping Map Card with Tap-to-Load Interactive Google Map */}
-          <div className="lg:col-span-7 relative h-[240px] rounded-lg overflow-hidden border border-cream-border bg-warm-cream shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Non-scroll-trapping Map Card (240px mobile, 420px desktop) with Tap-to-Interact */}
+          <div className="lg:col-span-7 relative h-[240px] lg:h-[420px] rounded-lg overflow-hidden border border-cream-border bg-warm-cream shadow-sm">
             {mapInteractive ? (
               <iframe
                 title="Google Map showing 7th Heaven Cake Shop Kankavli"
                 src={mapEmbedUrl}
                 loading="eager"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-[240px] border-0 pointer-events-auto"
+                className="w-full h-[240px] lg:h-[420px] border-0 pointer-events-auto"
               />
             ) : (
-              <div className="relative w-full h-[240px] select-none bg-[#F3E6D8]">
+              <div className="relative w-full h-[240px] lg:h-[420px] select-none bg-[#F3E6D8]">
                 <svg
                   viewBox="0 0 600 240"
                   preserveAspectRatio="xMidYMid slice"
@@ -92,7 +92,7 @@ export function FindUsSection() {
                     onClick={() => setMapInteractive(true)}
                     className="min-h-[44px] rounded-lg bg-pure-white text-charcoal border border-cream-border px-4 py-2 font-label text-label-sm shadow-sm interactive-press hover:bg-warm-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
                   >
-                    Tap to open map
+                    Tap to interact
                   </button>
                 </div>
               </div>
@@ -128,15 +128,15 @@ export function FindUsSection() {
 
               <div className="pt-4 flex flex-col gap-2.5">
                 <Button
-                  href={CONTACT.mapsUrl}
+                  href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
                   target="_blank"
                   rel="noreferrer"
-                  variant="dark"
+                  variant="whatsapp"
                   size="md"
-                  icon={<ExternalLink className="w-4 h-4" />}
+                  icon={<WhatsAppIcon className="w-4 h-4" />}
                   className="w-full min-h-[44px]"
                 >
-                  Open in Google Maps
+                  Order on WhatsApp
                 </Button>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -153,7 +153,7 @@ export function FindUsSection() {
                   </Button>
                   <Button
                     href={CONTACT.phoneHref}
-                    variant="primary"
+                    variant="dark"
                     size="md"
                     icon={<Phone className="w-4 h-4" />}
                     className="w-full min-h-[44px]"
@@ -161,6 +161,18 @@ export function FindUsSection() {
                     Call {CONTACT.phoneDisplay}
                   </Button>
                 </div>
+
+                <Button
+                  href={CONTACT.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="outline-dark"
+                  size="md"
+                  icon={<ExternalLink className="w-4 h-4" />}
+                  className="w-full min-h-[44px]"
+                >
+                  Open in Google Maps
+                </Button>
               </div>
 
               <div className="pt-4 flex flex-wrap items-center justify-between gap-3">

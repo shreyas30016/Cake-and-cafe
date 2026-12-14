@@ -30,7 +30,7 @@ export function MenuCard({ item, onSelect, onBroken, className = '' }: MenuCardP
           <DemoImage
             imageKey={item.image}
             label={item.name}
-            loading="eager"
+            loading="lazy"
             fetchPriority="low"
             sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw"
             onBroken={onBroken}
@@ -71,7 +71,7 @@ export function MenuCard({ item, onSelect, onBroken, className = '' }: MenuCardP
             href={whatsappHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 min-h-[44px] rounded-lg bg-whatsapp-green text-charcoal font-bold px-4 py-2 font-label text-label-sm interactive-press hover:bg-whatsapp-green-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white"
+            className="inline-flex items-center gap-1.5 min-h-[44px] rounded-lg bg-brand-orange text-charcoal font-bold px-4 py-2 font-label text-label-sm interactive-press hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white"
           >
             <WhatsAppIcon className="w-4 h-4 shrink-0" />
             <span>Ask on WhatsApp</span>

@@ -28,9 +28,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     'bg-brand-orange text-charcoal hover:bg-cream focus-visible:ring-2 focus-visible:ring-pure-white',
   whatsapp:
-    'bg-whatsapp-green text-charcoal font-bold hover:bg-whatsapp-green-hover focus-visible:ring-2 focus-visible:ring-pure-white',
+    'bg-brand-orange text-charcoal font-bold hover:bg-cream focus-visible:ring-2 focus-visible:ring-pure-white',
   secondary:
-    'border-2 border-pure-white text-pure-white hover:bg-pure-white hover:text-charcoal focus-visible:ring-2 focus-visible:ring-brand-orange',
+    'border-2 border-cream text-cream hover:bg-cream hover:text-charcoal focus-visible:ring-2 focus-visible:ring-brand-orange',
   dark:
     'bg-charcoal text-pure-white hover:bg-pure-white hover:text-charcoal focus-visible:ring-2 focus-visible:ring-charcoal',
   'outline-dark':

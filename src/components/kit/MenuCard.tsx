@@ -19,7 +19,7 @@ export function MenuCard({ item, onSelect, onBroken, className = '' }: MenuCardP
 
   return (
     <article
-      className={`group rounded-md bg-charcoal-card border border-dark-border overflow-hidden flex flex-col justify-between transition-[border-color,box-shadow] duration-state-change ease-out-strong hover:border-brand-orange hover:shadow-card-hover ${className}`}
+      className={`group rounded-md bg-charcoal-card border border-dark-border overflow-hidden flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-state-change ease-out-strong hover:-translate-y-1 hover:border-brand-orange hover:shadow-card-hover ${className}`}
     >
       <button
         type="button"

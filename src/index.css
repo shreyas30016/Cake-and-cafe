@@ -128,12 +128,108 @@
   }
 }
 
+@keyframes floatSlowUp {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes floatSlowDown {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes headlineWordRise {
+  0% {
+    transform: translate3d(0, 28%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tabPanelEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 .logo-intro-fade {
   animation: logoIntroFade 0.52s var(--ease-out) forwards;
 }
 
 .logo-intro-scale {
   animation: logoIntroScale 0.45s var(--ease-out) forwards;
+}
+
+.animate-float-up {
+  animation: floatSlowUp 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-down {
+  animation: floatSlowDown 5.2s ease-in-out 0.4s infinite;
+  will-change: transform;
+}
+
+.animate-float-badge {
+  animation: floatSlowUp 5.6s ease-in-out 0.2s infinite;
+  will-change: transform;
+}
+
+.animate-headline-word {
+  animation: headlineWordRise 0.34s var(--ease-out) both;
+}
+
+.animate-tab-enter {
+  animation: tabPanelEnter 0.24s var(--ease-out) both;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.reveal-block {
+  opacity: 0.92;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.reveal-block[data-revealed='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -143,7 +239,19 @@
 
   .bulb-flicker,
   .logo-intro-fade,
-  .logo-intro-scale {
+  .logo-intro-scale,
+  .animate-float-up,
+  .animate-float-down,
+  .animate-float-badge,
+  .animate-headline-word,
+  .animate-tab-enter,
+  .animate-marquee {
     animation: none;
+  }
+
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

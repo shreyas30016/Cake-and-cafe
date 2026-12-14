@@ -3,7 +3,7 @@ import { AmbienceSection } from './components/ambience/AmbienceSection';
 import { CakeBuilderSection } from './components/builder/CakeBuilderSection';
 import { FindUsSection } from './components/findus/FindUsSection';
 import { HeroSection } from './components/hero/HeroSection';
-import { ActionBar, OfferBanner } from './components/kit';
+import { ActionBar, HeroMarqueeStrip, OfferBanner, RevealBlock } from './components/kit';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { MenuSection } from './components/menu/MenuSection';
@@ -27,14 +27,25 @@ export default function App() {
 
       <main id="main-content" className="flex-1 flex flex-col">
         <HeroSection />
-        <MenuSection
-          activeCategory={activeCategory}
-          onChangeCategory={setActiveCategory}
-        />
-        <CakeBuilderSection />
-        <AmbienceSection />
-        <OffersAndCustomersSection />
-        <FindUsSection />
+        <HeroMarqueeStrip />
+        <RevealBlock>
+          <MenuSection
+            activeCategory={activeCategory}
+            onChangeCategory={setActiveCategory}
+          />
+        </RevealBlock>
+        <RevealBlock>
+          <CakeBuilderSection />
+        </RevealBlock>
+        <RevealBlock>
+          <AmbienceSection />
+        </RevealBlock>
+        <RevealBlock>
+          <OffersAndCustomersSection />
+        </RevealBlock>
+        <RevealBlock>
+          <FindUsSection />
+        </RevealBlock>
       </main>
 
       <Footer />

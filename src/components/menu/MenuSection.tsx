@@ -94,7 +94,7 @@ export function MenuSection({ activeCategory, onChangeCategory }: MenuSectionPro
           key={activeCategory}
           role="tabpanel"
           aria-labelledby={`menu-tab-${activeCategory}`}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"
+          className="animate-tab-enter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"
         >
           {filteredItems.map((item) => (
             <MenuCard

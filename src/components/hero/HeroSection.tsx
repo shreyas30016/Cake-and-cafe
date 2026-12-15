@@ -36,7 +36,7 @@ export function HeroSection() {
             loading="eager"
             fetchPriority="high"
             sizes="100vw"
-            className="w-full h-full object-cover object-[50%_28%]"
+            className="w-full h-full object-cover object-[50%_18%]"
           />
         </div>
 
@@ -46,7 +46,7 @@ export function HeroSection() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(30,21,18,0.05) 0%, rgba(30,21,18,0.14) 44%, rgba(30,21,18,0.84) 65%, rgba(30,21,18,0.97) 82%, rgba(30,21,18,1) 100%)',
+              'linear-gradient(180deg, rgba(30,21,18,0.04) 0%, rgba(30,21,18,0.12) 48%, rgba(30,21,18,0.82) 68%, rgba(30,21,18,0.97) 84%, rgba(30,21,18,1) 100%)',
           }}
         />
 
@@ -73,8 +73,8 @@ export function HeroSection() {
               rel="noreferrer"
               variant="whatsapp"
               size="md"
-              icon={<WhatsAppIcon className="w-[17px] h-[17px]" />}
-              className="flex-[1.35] h-[48px] min-h-[48px] rounded-xl text-[15px] px-3 py-0"
+              icon={<WhatsAppIcon className="w-4 h-4" />}
+              className="flex-[1.35] min-w-0 h-[48px] min-h-[48px] rounded-xl text-[14px] sm:text-[15px] px-3 py-0"
             >
               Order on WhatsApp
             </Button>
@@ -86,9 +86,9 @@ export function HeroSection() {
                 backgroundColor: 'rgba(30, 21, 18, 0.55)',
                 borderColor: 'rgba(255, 244, 232, 0.45)',
               }}
-              className="flex-1 h-[48px] min-h-[48px] rounded-xl text-[15px] px-3 py-0"
+              className="flex-1 min-w-0 h-[48px] min-h-[48px] rounded-xl text-[14px] sm:text-[15px] px-2.5 py-0"
             >
-              Explore Menu
+              See Menu
             </Button>
           </div>
 

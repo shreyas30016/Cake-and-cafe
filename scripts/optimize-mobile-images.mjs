@@ -12,7 +12,10 @@ for (const file of files) {
   const fullPath = path.join(demoDir, file);
   const inputBuf = fs.readFileSync(fullPath);
   const meta = await sharp(inputBuf).metadata();
-  const isWide = (meta.width ?? 800) > (meta.height ?? 800);
+  const w = meta.width ?? 800;
+  const h = meta.height ?? 800;
+  const isWide = w > h;
+  const isPortrait = h > w;
 
   // Re-compress main image so every single file is cleanly under 140 KB
   if (inputBuf.length > 140 * 1024) {
@@ -27,9 +30,9 @@ for (const file of files) {
     console.log(`Recompressed ${file}: ${(inputBuf.length / 1024).toFixed(1)}KB -> ${(outBuf.length / 1024).toFixed(1)}KB`);
   }
 
-  // Generate compact mobile srcset variant (480x480 for square, 760x428 for wide)
-  const mw = isWide ? 760 : 480;
-  const mh = isWide ? 428 : 480;
+  // Generate compact mobile srcset variant (480x480 square, 760x428 wide, 540x720 portrait)
+  const mw = isWide ? 760 : isPortrait ? 540 : 480;
+  const mh = isWide ? 428 : isPortrait ? 720 : 480;
   const mobOut = path.join(mobileDir, file);
   const mobBuf = await sharp(inputBuf)
     .resize(mw, mh, { fit: 'cover' })

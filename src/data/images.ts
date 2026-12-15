@@ -24,6 +24,18 @@ export const DEMO_IMAGES = {
     referenceUsed: 'cake-princess-butterfly + cake-red-velvet',
     isDemo: true,
   },
+  heroCafeFriends: {
+    id: 'heroCafeFriends',
+    src: '/assets/demo/hero-cafe-friends.webp',
+    mobileSrc: '/assets/demo/mobile/hero-cafe-friends.webp',
+    alt: 'Friends laughing together over cake, burgers, and cold drinks inside 7th Heaven Cafe brick-wall dining area',
+    width: 750,
+    height: 1000,
+    mobileWidth: 540,
+    mobileHeight: 720,
+    referenceUsed: 'interior-brick-wall + interior-bulbs-ceiling + interior-story-1',
+    isDemo: true,
+  },
   redVelvet: {
     id: 'redVelvet',
     src: '/assets/demo/red-velvet.webp',

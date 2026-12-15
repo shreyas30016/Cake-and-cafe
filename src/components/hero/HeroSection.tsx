@@ -27,63 +27,74 @@ export function HeroSection() {
         }}
       />
 
-      {/* MOBILE HERO (< 768px): Clean Luxury Cafe Presentation — Full-width Cake + Solid Charcoal Panel */}
-      <div className="md:hidden flex flex-col bg-charcoal">
-        {/* Top Hero Photo: Clean, bright, uncropped, zero badges/text over frosting */}
-        <div className="relative w-full h-[38svh] min-h-[260px] max-h-[360px] rounded-b-[28px] overflow-hidden bg-charcoal-card">
+      {/* MOBILE HERO (< 768px): Whole Attractive Full-Bleed Cafe Lifestyle Background */}
+      <div className="md:hidden relative min-h-[calc(100svh-56px)] flex flex-col justify-end overflow-hidden bg-charcoal">
+        <div aria-hidden="true" className="absolute inset-0">
           <DemoImage
-            imageKey="heroCake"
-            label="Signature 3-tier celebration cake"
+            imageKey="heroCafeFriends"
+            label="Friends laughing and enjoying desserts at 7th Heaven Cafe, Kankavli"
             loading="eager"
             fetchPriority="high"
             sizes="100vw"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-[50%_28%]"
           />
         </div>
 
-        {/* Bottom Copy & Action Panel */}
-        <div className="px-6 pt-5 pb-6 bg-charcoal flex flex-col items-start text-left">
-          <h1 className="font-headline font-extrabold uppercase text-[38px] sm:text-[42px] leading-[1.02] tracking-normal text-pure-white">
+        {/* Bottom-only directional dark gradient scrim keeping faces & Edison interior crisp */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(30,21,18,0.05) 0%, rgba(30,21,18,0.14) 44%, rgba(30,21,18,0.84) 65%, rgba(30,21,18,0.97) 82%, rgba(30,21,18,1) 100%)',
+          }}
+        />
+
+        <div className="relative z-10 px-5 pt-20 pb-5 flex flex-col items-start text-left">
+          <h1 className="font-headline font-extrabold uppercase text-[36px] sm:text-[40px] leading-[1.03] tracking-normal text-pure-white drop-shadow-sm">
             CAKES, BURGERS &amp; <span className="text-brand-orange">COZY VIBES</span>
           </h1>
 
-          <p className="mt-1 font-script text-[24px] leading-tight text-brand-orange">
+          <p className="mt-0.5 font-script text-[22px] leading-tight text-brand-orange">
             {CONTACT.tagline}
           </p>
 
           <p
-            className="mt-2 text-[15px] leading-snug"
-            style={{ color: 'rgba(255, 244, 232, 0.88)' }}
+            className="mt-1.5 text-[15px] leading-snug"
+            style={{ color: 'rgba(255, 244, 232, 0.9)' }}
           >
-            Celebration cakes, crispy burgers and thick shakes with home delivery in {CONTACT.city}.
+            Fresh celebration cakes, burgers and thick shakes in {CONTACT.city}.
           </p>
 
-          <div className="mt-4 flex flex-col gap-2.5 w-full">
+          <div className="mt-3.5 flex items-center gap-2.5 w-full">
             <Button
               href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
               target="_blank"
               rel="noreferrer"
               variant="whatsapp"
-              size="lg"
-              icon={<WhatsAppIcon className="w-[18px] h-[18px]" />}
-              className="w-full h-[50px] min-h-[50px] rounded-xl text-[16px] px-5 py-0"
+              size="md"
+              icon={<WhatsAppIcon className="w-[17px] h-[17px]" />}
+              className="flex-[1.35] h-[48px] min-h-[48px] rounded-xl text-[15px] px-3 py-0"
             >
               Order on WhatsApp
             </Button>
             <Button
               href="#menu"
               variant="secondary"
-              size="lg"
-              style={{ borderColor: 'rgba(255, 244, 232, 0.35)' }}
-              className="w-full h-[48px] min-h-[48px] rounded-xl text-[15px] px-5 py-0"
+              size="md"
+              style={{
+                backgroundColor: 'rgba(30, 21, 18, 0.55)',
+                borderColor: 'rgba(255, 244, 232, 0.45)',
+              }}
+              className="flex-1 h-[48px] min-h-[48px] rounded-xl text-[15px] px-3 py-0"
             >
               Explore Menu
             </Button>
           </div>
 
           <p
-            className="mt-3.5 text-[14px] leading-snug"
-            style={{ color: 'rgba(255, 244, 232, 0.78)' }}
+            className="mt-2.5 text-[14px] leading-snug"
+            style={{ color: 'rgba(255, 244, 232, 0.82)' }}
           >
             <a
               href={CONTACT.phoneHref}

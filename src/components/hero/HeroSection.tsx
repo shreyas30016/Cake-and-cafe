@@ -1,37 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
 import { ArrowUpRight, MapPin, Phone, Truck } from 'lucide-react';
 import { buildWhatsAppUrl, CONTACT } from '../../data/contact';
 import { Button, DemoImage, WhatsAppIcon } from '../kit';
-import { canRenderWebGL } from '../three/webglSupport';
-
-const LazyHeroCakeCanvas = lazy(() =>
-  import('../three/HeroCakeCanvas').then((m) => ({ default: m.HeroCakeCanvas }))
-);
 
 export function HeroSection() {
-  const [mountDesktop3D, setMountDesktop3D] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const desktopMq = window.matchMedia('(min-width: 768px)');
-    const sync = () => {
-      setMountDesktop3D(desktopMq.matches && canRenderWebGL());
-    };
-    sync();
-    desktopMq.addEventListener('change', sync);
-    return () => desktopMq.removeEventListener('change', sync);
-  }, []);
-
-  const heroPhotoFallback = (
-    <DemoImage
-      imageKey="heroCake"
-      label="Signature 3-tier celebration cake"
-      loading="eager"
-      fetchPriority="high"
-      sizes="(max-width: 767px) 100vw, 500px"
-      className="w-full h-full object-cover object-center"
-    />
-  );
 
   return (
     <section id="hero" className="relative overflow-hidden bg-charcoal">
@@ -150,25 +121,22 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Column (Desktop >= 768px): Existing Interactive 3D Celebration Cake + Floating Cafe Cards */}
+        {/* Right Column (Desktop >= 768px): Signature Cake Photo + Floating Cafe Cards */}
         <div className="hidden md:block md:col-span-6 relative px-6 py-4">
           <div className="relative mx-auto max-w-[500px]">
-            {/* Main Interactive 3D Cake Stage (untouched 3D canvas + instant photo fallback) */}
+            {/* Main Hero Cake Photo Showcase */}
             <div
-              className="relative h-[390px] lg:h-[440px] rounded-[24px] overflow-hidden border border-dark-border"
-              style={{
-                background:
-                  'linear-gradient(180deg, #2D201B 0%, #1F1613 62%, #19110E 100%)',
-                boxShadow: 'var(--shadow-photo-frame)',
-              }}
+              className="group relative h-[390px] lg:h-[440px] rounded-[24px] overflow-hidden border border-dark-border bg-charcoal-card"
+              style={{ boxShadow: 'var(--shadow-photo-frame)' }}
             >
-              {mountDesktop3D ? (
-                <Suspense fallback={heroPhotoFallback}>
-                  <LazyHeroCakeCanvas fallback={heroPhotoFallback} />
-                </Suspense>
-              ) : (
-                heroPhotoFallback
-              )}
+              <DemoImage
+                imageKey="heroCake"
+                label="Signature 3-tier celebration cake"
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 767px) 100vw, 500px"
+                className="w-full h-full object-cover object-center transition-transform duration-surface-enter ease-out-strong group-hover:scale-[1.03]"
+              />
 
               <div
                 className="pointer-events-none absolute bottom-4 right-4 rounded-xl px-4 py-2.5 border border-dark-border shadow-lg"

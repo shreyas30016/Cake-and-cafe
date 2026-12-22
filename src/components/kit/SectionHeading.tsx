@@ -20,6 +20,8 @@ export function SectionHeading({
   const titleColor = tone === 'dark' ? 'text-pure-white' : 'text-charcoal';
   const subColor = tone === 'dark' ? 'text-cream' : 'text-charcoal';
 
+  const labelColor = tone === 'dark' ? 'text-brand-orange' : 'text-deep-brick';
+
   return (
     <div
       className={`min-w-0 flex flex-col lg:flex-row lg:items-end justify-between gap-4 ${className}`}
@@ -28,7 +30,7 @@ export function SectionHeading({
         {uppercaseLabel && (
           <span
             data-uppercase-pill="true"
-            className="inline-block font-label text-label-sm uppercase tracking-wider text-brand-orange mb-1"
+            className={`inline-block font-label text-label-sm uppercase tracking-wider mb-1 ${labelColor}`}
           >
             {uppercaseLabel}
           </span>

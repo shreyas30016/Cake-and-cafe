@@ -26,21 +26,21 @@ export type ButtonProps = LinkButtonProps | ActionButtonProps;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-brand-orange text-charcoal hover:bg-cream focus-visible:ring-2 focus-visible:ring-pure-white',
+    'bg-brand-orange text-charcoal hover:bg-brand-orange-hover focus-visible:ring-2 focus-visible:ring-pure-white',
   whatsapp:
-    'bg-brand-orange text-charcoal font-bold hover:bg-cream focus-visible:ring-2 focus-visible:ring-pure-white',
+    'bg-brand-orange text-charcoal font-bold hover:bg-brand-orange-hover focus-visible:ring-2 focus-visible:ring-pure-white',
   secondary:
-    'border-2 border-cream text-cream hover:bg-cream hover:text-charcoal focus-visible:ring-2 focus-visible:ring-brand-orange',
+    'border border-cream text-cream hover:bg-cream hover:text-charcoal focus-visible:ring-2 focus-visible:ring-brand-orange',
   dark:
-    'bg-charcoal text-pure-white hover:bg-pure-white hover:text-charcoal focus-visible:ring-2 focus-visible:ring-charcoal',
+    'bg-charcoal text-pure-white hover:bg-charcoal-card focus-visible:ring-2 focus-visible:ring-charcoal',
   'outline-dark':
-    'bg-pure-white border border-charcoal text-charcoal hover:bg-cream focus-visible:ring-2 focus-visible:ring-brand-orange',
+    'bg-pure-white border border-charcoal text-charcoal hover:bg-warm-cream focus-visible:ring-2 focus-visible:ring-brand-orange',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'px-gutter-md py-1.5 text-label-sm',
-  md: 'px-gutter-lg py-2.5 text-label-lg',
-  lg: 'px-gutter-xl py-3.5 text-label-lg',
+  sm: 'px-4 py-2 text-label-sm',
+  md: 'px-5 py-2.5 text-label-lg',
+  lg: 'px-7 py-3 text-label-lg',
 };
 
 export function Button(props: ButtonProps) {
@@ -55,7 +55,7 @@ export function Button(props: ButtonProps) {
   } = props;
 
   const classes = [
-    'inline-flex items-center justify-center gap-2 rounded-lg font-label whitespace-nowrap interactive-press focus-visible:outline-none transition-colors duration-state-change',
+    'inline-flex items-center justify-center gap-2 rounded-full font-label whitespace-nowrap interactive-press focus-visible:outline-none transition-[transform,background-color,color,border-color,box-shadow] duration-state-change hover:-translate-y-0.5',
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     glow ? 'shadow-sm' : '',

@@ -6,7 +6,8 @@ export const CONTACT = {
   tagline: 'a slice of happiness',
   phoneDisplay: '9322941144',
   phoneHref: 'tel:+919322941144',
-  whatsappNumber: '919322941144',
+  // Route pre-filled demo WhatsApp inquiries to EditoLabs (+91 87885 72235) during client demos
+  whatsappNumber: '918788572235',
   instagramHandle: '@7th_heaven_kankavli',
   instagramUrl: 'https://www.instagram.com/7th_heaven_kankavli/',
   kudalBranchHandle: '@7th_heaven_kudal',

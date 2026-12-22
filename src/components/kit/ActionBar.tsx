@@ -1,48 +1,36 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MapPin, Phone } from 'lucide-react';
 import { buildWhatsAppUrl, CONTACT } from '../../data/contact';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function ActionBar() {
   const [visible, setVisible] = useState(false);
-  const lastYRef = useRef(0);
 
   useEffect(() => {
-    lastYRef.current = window.scrollY;
-
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      const delta = currentY - lastYRef.current;
-
-      if (currentY < 80) {
-        setVisible(false);
-      } else if (delta < -6) {
-        setVisible(true);
-      } else if (delta > 6) {
-        setVisible(false);
-      }
-
-      lastYRef.current = currentY;
+    const syncVisibility = () => {
+      // Keep sticky action bar off initial hero load (y < 120), persistently visible once browsing page
+      setVisible(window.scrollY > 120);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    syncVisibility();
+    window.addEventListener('scroll', syncVisibility, { passive: true });
+    return () => window.removeEventListener('scroll', syncVisibility);
   }, []);
 
   return (
     <>
-      {/* Mobile Scroll-Up Sticky Action Bar (Call / WhatsApp / Map) */}
+      {/* Mobile Persistent Bottom Action Bar once scrolled past Hero (Call / WhatsApp / Map) */}
       <nav
         aria-label="Quick actions"
         aria-hidden={!visible}
-        className={`md:hidden fixed bottom-0 inset-x-0 bg-pure-white border-t border-cream-border px-5 py-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))] grid grid-cols-3 gap-2 z-50 transition-transform duration-200 ease-out ${
+        className={`md:hidden fixed bottom-0 inset-x-0 bg-pure-white border-t border-cream-border px-4 py-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))] grid grid-cols-3 gap-2 z-50 transition-transform duration-200 ease-out shadow-lg ${
           visible ? 'translate-y-0' : 'translate-y-full pointer-events-none'
         }`}
       >
         <a
           href={CONTACT.phoneHref}
           tabIndex={visible ? 0 : -1}
-          className="min-h-[44px] rounded-lg bg-pure-white border border-charcoal text-charcoal px-2 flex items-center justify-center gap-1.5 font-label text-label-sm interactive-press"
+          className="min-h-[44px] rounded-full bg-pure-white border border-charcoal text-charcoal px-2 flex items-center justify-center gap-1.5 font-label text-label-sm interactive-press hover:bg-warm-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
         >
           <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Call</span>
@@ -52,7 +40,7 @@ export function ActionBar() {
           target="_blank"
           rel="noreferrer"
           tabIndex={visible ? 0 : -1}
-          className="min-h-[44px] rounded-lg bg-brand-orange text-charcoal font-bold px-2 flex items-center justify-center gap-1.5 font-label text-label-sm interactive-press hover:bg-cream"
+          className="min-h-[44px] rounded-full bg-brand-orange text-charcoal font-bold px-2 flex items-center justify-center gap-1.5 font-label text-label-sm interactive-press hover:bg-brand-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal"
         >
           <WhatsAppIcon className="w-[18px] h-[18px] shrink-0" />
           <span>WhatsApp</span>
@@ -60,7 +48,7 @@ export function ActionBar() {
         <a
           href="#find-us"
           tabIndex={visible ? 0 : -1}
-          className="min-h-[44px] rounded-lg bg-pure-white border border-charcoal text-charcoal px-2 flex items-center justify-center gap-1.5 font-label text-label-sm interactive-press"
+          className="min-h-[44px] rounded-full bg-pure-white border border-charcoal text-charcoal px-2 flex items-center justify-center gap-1.5 font-label text-label-sm interactive-press hover:bg-warm-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
         >
           <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>Map</span>
@@ -74,7 +62,7 @@ export function ActionBar() {
         rel="noreferrer"
         aria-label="Order on WhatsApp"
         title="Order on WhatsApp"
-        className="hidden md:inline-flex fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-brand-orange text-charcoal items-center justify-center shadow-xl border border-charcoal interactive-press hover:scale-105 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white"
+        className="hidden md:inline-flex fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-brand-orange text-charcoal items-center justify-center shadow-xl border border-charcoal interactive-press hover:scale-105 hover:bg-brand-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pure-white"
       >
         <WhatsAppIcon className="w-7 h-7" />
       </a>

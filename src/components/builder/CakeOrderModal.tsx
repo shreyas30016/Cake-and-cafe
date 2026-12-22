@@ -1,8 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Image as ImageIcon, Rotate3d, X } from 'lucide-react';
 import { CAKE_WEIGHTS, type CakeCatalogItem, type CakeWeightId } from '../../data/builder';
 import { buildWhatsAppUrl } from '../../data/contact';
 import { Button, DemoImage, WhatsAppIcon } from '../kit';
+import { useModalDialog } from '../kit/useModalDialog';
+import { canRenderWebGL } from '../three/webglSupport';
+
+const LazyModalCakePreview3D = lazy(() =>
+  import('../three/ModalCakePreview3D').then((m) => ({ default: m.ModalCakePreview3D }))
+);
 
 export interface CakeOrderModalProps {
   cake: CakeCatalogItem | null;
@@ -14,18 +21,17 @@ export function CakeOrderModal({ cake, onClose }: CakeOrderModalProps) {
   const [messageOnCake, setMessageOnCake] = useState<string>('');
   const [dateNeeded, setDateNeeded] = useState<string>('');
   const [customerName, setCustomerName] = useState<string>('');
+  const [previewMode, setPreviewMode] = useState<'3d' | 'photo'>(() =>
+    canRenderWebGL() ? '3d' : 'photo'
+  );
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const { dialogRef, handleBackdropClick } = useModalDialog(Boolean(cake), onClose);
 
   useEffect(() => {
-    if (!cake) return;
-    closeBtnRef.current?.focus();
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [cake, onClose]);
+    if (cake) {
+      closeBtnRef.current?.focus();
+    }
+  }, [cake]);
 
   if (!cake) return null;
 
@@ -55,54 +61,99 @@ export function CakeOrderModal({ cake, onClose }: CakeOrderModalProps) {
 
   const whatsappHref = buildWhatsAppUrl(whatsappMessage);
 
+  const photoFallback = (
+    <div className="relative w-full h-[200px] sm:h-[220px] rounded-lg overflow-hidden border border-cream-border bg-warm-cream">
+      <DemoImage
+        imageKey={cake.image}
+        label={cake.name}
+        iconKind="cake"
+        loading="eager"
+        sizes="(max-width: 639px) 90vw, 480px"
+        className="w-full h-full object-cover"
+      />
+    </div>
+  );
+
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
       aria-labelledby="cake-order-modal-title"
-      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 backdrop-blur-xs"
-      style={{ backgroundColor: 'rgba(30, 21, 18, 0.82)' }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
       }}
+      onClick={handleBackdropClick}
+      className="cafe-dialog"
     >
-      <div className="relative w-full max-w-lg rounded-xl bg-pure-white text-charcoal border border-cream-border shadow-xl overflow-hidden max-h-[88svh] overflow-y-auto">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full rounded-xl bg-pure-white text-charcoal border border-cream-border shadow-xl overflow-hidden max-h-[88svh] overflow-y-auto overscroll-contain"
+      >
         <div className="p-4 sm:p-6 flex flex-col gap-3.5">
-          {/* Header with selected cake thumbnail */}
-          <div className="flex items-center justify-between gap-3 border-b border-cream-border pb-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-14 h-14 rounded-md overflow-hidden border border-cream-border bg-warm-cream shrink-0">
-                <DemoImage
-                  imageKey={cake.image}
-                  label={cake.name}
-                  iconKind="cake"
-                  loading="eager"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="min-w-0">
-                <h3
-                  id="cake-order-modal-title"
-                  className="font-title text-title-md font-bold text-charcoal truncate"
-                >
-                  {cake.name}
-                </h3>
-                <p className="font-label text-label-sm text-light-on-surface-variant">
-                  Add details (optional)
-                </p>
-              </div>
+          {/* Header with selected cake title & 3D/Photo view switch */}
+          <div className="flex items-center justify-between gap-2.5 border-b border-cream-border pb-3">
+            <div className="min-w-0">
+              <h3
+                id="cake-order-modal-title"
+                className="font-title text-title-md font-bold text-charcoal truncate"
+              >
+                {cake.name}
+              </h3>
+              <p className="font-label text-label-sm text-light-on-surface-variant">
+                Add details (optional)
+              </p>
             </div>
 
-            <button
-              ref={closeBtnRef}
-              type="button"
-              onClick={onClose}
-              aria-label="Close popup"
-              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg border border-cream-border bg-warm-cream text-charcoal flex items-center justify-center interactive-press hover:border-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange shrink-0"
-            >
-              <X className="w-5 h-5" aria-hidden="true" />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {canRenderWebGL() && (
+                <button
+                  type="button"
+                  onClick={() => setPreviewMode((m) => (m === '3d' ? 'photo' : '3d'))}
+                  aria-label={previewMode === '3d' ? 'Show cake photo' : 'Show interactive 3D cake'}
+                  className="min-h-[44px] rounded-full border border-cream-border bg-warm-cream text-charcoal px-3.5 inline-flex items-center gap-1.5 font-label text-label-sm interactive-press hover:border-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange"
+                >
+                  {previewMode === '3d' ? (
+                    <>
+                      <ImageIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>Photo</span>
+                    </>
+                  ) : (
+                    <>
+                      <Rotate3d className="w-4 h-4 text-deep-brick shrink-0" aria-hidden="true" />
+                      <span>3D View</span>
+                    </>
+                  )}
+                </button>
+              )}
+
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={onClose}
+                aria-label="Close popup"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border border-cream-border bg-warm-cream text-charcoal flex items-center justify-center interactive-press hover:border-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange shrink-0"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
+
+          {/* Live 3D / Photo Stage */}
+          {previewMode === '3d' ? (
+            <Suspense fallback={photoFallback}>
+              <LazyModalCakePreview3D
+                cakeId={cake.id}
+                weight={selectedWeight}
+                message={messageOnCake}
+                fallback={photoFallback}
+              />
+            </Suspense>
+          ) : (
+            photoFallback
+          )}
 
           {/* 4 Optional Fields */}
           <div className="flex flex-col gap-3.5">
@@ -194,7 +245,7 @@ export function CakeOrderModal({ cake, onClose }: CakeOrderModalProps) {
             </p>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </dialog>
   );
 }

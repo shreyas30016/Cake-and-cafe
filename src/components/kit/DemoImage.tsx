@@ -44,7 +44,10 @@ export function DemoImage({
       {!loaded && !isPriorityHigh && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-br from-charcoal-card to-deep-brick/35 animate-pulse"
+          style={{
+            background: 'linear-gradient(135deg, #2A1E1A 0%, #3D2B24 100%)',
+          }}
+          className="absolute inset-0 motion-safe:animate-pulse"
         />
       )}
       <img

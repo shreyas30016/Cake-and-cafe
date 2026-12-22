@@ -10,6 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         'brand-orange': 'var(--color-brand-orange)',
+        'brand-orange-hover': 'var(--color-brand-orange-hover)',
         'deep-brick': 'var(--color-deep-brick)',
         'cream': 'var(--color-cream)',
         'charcoal': 'var(--color-charcoal)',

@@ -1,4 +1,8 @@
 import { useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScroll() {
   useEffect(() => {
@@ -7,7 +11,11 @@ export function SmoothScroll() {
 
     let destroyed = false;
     let rafId = 0;
-    let lenisInstance: { raf: (t: number) => void; destroy: () => void } | null = null;
+    let lenisInstance: {
+      raf: (t: number) => void;
+      on: (event: 'scroll', cb: () => void) => void;
+      destroy: () => void;
+    } | null = null;
 
     const initLenis = async () => {
       if (lenisInstance || destroyed) return;
@@ -17,9 +25,10 @@ export function SmoothScroll() {
       const lenis = new Lenis({
         duration: 1.0,
         smoothWheel: true,
-        touchMultiplier: 1.4,
+        touchMultiplier: 1.35,
       });
       lenisInstance = lenis;
+      lenis.on('scroll', ScrollTrigger.update);
 
       const loop = (time: number) => {
         if (destroyed) return;

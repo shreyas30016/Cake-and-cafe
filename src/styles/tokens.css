@@ -1,6 +1,7 @@
 :root {
   /* Core Brand Colors */
   --color-brand-orange: #FF5A00;
+  --color-brand-orange-hover: #E04E00;
   --color-deep-brick: #B5452B;
   --color-cream: #FFF4E8;
   --color-charcoal: #1E1512;
@@ -55,10 +56,10 @@
   --color-bulb-glow-mid: rgba(255, 90, 0, 0.14);
   --color-bulb-glow-edge: rgba(30, 21, 18, 0);
 
-  /* Typography (Minimum 16px body, minimum 14px labels) */
+  /* Fonts */
   --font-display: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   --font-headline: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
-  --font-script: 'Kaushan Script', cursive, sans-serif;
+  --font-script: 'Kaushan Script', 'Kaushan Script Fallback', cursive, sans-serif;
   --font-body: 'DM Sans', 'DM Sans Fallback', sans-serif;
 
   --text-display-xl: 76px;
@@ -106,12 +107,12 @@
   --space-section: 64px;
   --space-page-margin: 16px;
 
-  /* Radii */
-  --radius-sm: 8px;
-  --radius-default: 12px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  /* Radii (aligned cleanly so veg icons, buttons, cards & modals stay proportional) */
+  --radius-sm: 4px;
+  --radius-default: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-full: 9999px;
 
   /* Motion */

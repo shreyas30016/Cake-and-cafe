@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState } from 'react';
+import { motion } from 'framer-motion';
 import { MENU_CATEGORIES, MENU_ITEMS, type MenuCategoryId, type MenuItem } from '../../data/menu';
 import { SITE } from '../../data/site';
 import { MenuCard, SectionHeading } from '../kit';
@@ -48,15 +49,27 @@ export function MenuSection({ activeCategory, onChangeCategory }: MenuSectionPro
     btn?.focus();
   };
 
+  const isSingleFeatured = filteredItems.length === 1;
+  const gridColumnsClass = isSingleFeatured
+    ? 'grid-cols-1'
+    : filteredItems.length === 2
+      ? 'grid-cols-1 sm:grid-cols-2'
+      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+
   return (
     <section
       id="menu"
-      className="relative overflow-x-clip scroll-mt-14 md:scroll-mt-[72px] bg-charcoal py-12 md:py-24 border-t border-dark-border"
+      className="relative overflow-x-clip scroll-mt-14 md:scroll-mt-[72px] bg-charcoal py-14 md:py-24 border-t border-dark-border"
     >
       <div className="max-w-[1200px] mx-auto px-5 md:px-6 flex flex-col gap-6 md:gap-8 min-w-0">
         <SectionHeading
           title={SITE.menuSection.heading}
           subtitle={SITE.menuSection.subheading}
+          rightSlot={
+            <span className="font-label text-label-sm text-cream tabular-nums">
+              {filteredItems.length} {filteredItems.length === 1 ? 'dish' : 'dishes'} shown
+            </span>
+          }
         />
 
         <div
@@ -76,34 +89,46 @@ export function MenuSection({ activeCategory, onChangeCategory }: MenuSectionPro
                 aria-selected={isSelected}
                 onClick={() => onChangeCategory(tab.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`shrink-0 min-h-[44px] rounded-full px-4 py-2 font-label text-label-sm interactive-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
+                className={`relative shrink-0 min-h-[44px] rounded-full px-4 py-2 font-label text-label-sm interactive-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange ${
                   isSelected
-                    ? 'bg-brand-orange text-charcoal'
+                    ? 'text-charcoal'
                     : 'bg-charcoal-card text-cream border border-dark-border hover:border-brand-orange'
                 }`}
               >
-                <span className="sm:hidden">{tab.shortLabel}</span>
-                <span className="hidden sm:inline">{tab.label}</span>
+                {isSelected && (
+                  <motion.span
+                    layoutId="menu-category-pill"
+                    transition={{ type: 'spring', bounce: 0, duration: 0.32 }}
+                    className="absolute inset-0 rounded-full bg-brand-orange"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10 sm:hidden">{tab.shortLabel}</span>
+                <span className="relative z-10 hidden sm:inline">{tab.label}</span>
               </button>
             );
           })}
         </div>
 
-        <div
+        <motion.div
           key={activeCategory}
           role="tabpanel"
           aria-labelledby={`menu-tab-${activeCategory}`}
-          className="animate-tab-enter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch"
+          initial={{ opacity: 0.4, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+          className={`grid ${gridColumnsClass} gap-5 items-stretch`}
         >
           {filteredItems.map((item) => (
             <MenuCard
               key={item.id}
               item={item}
+              featured={isSingleFeatured}
               onSelect={setSelectedItem}
               onBroken={() => markBroken(item.id)}
             />
           ))}
-        </div>
+        </motion.div>
       </div>
 
       {selectedItem && (

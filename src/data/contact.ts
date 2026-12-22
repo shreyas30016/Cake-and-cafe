@@ -1,5 +1,5 @@
 export const DEMO_WHATSAPP_GREETING =
-  'Hello EditoLabs, we saw your website demo and we are interested in working with you for ';
+  'Hello EditoLabs, we saw your website demo and we are interested in working with you.';
 
 export const CONTACT = {
   brandName: '7th Heaven Cafe, Kankavli',

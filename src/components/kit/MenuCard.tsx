@@ -18,9 +18,7 @@ export function MenuCard({
   onBroken,
   className = '',
 }: MenuCardProps) {
-  const whatsappHref = buildWhatsAppUrl(
-    `Hello EditoLabs, we saw your website demo (checked ${item.name}) and we are interested in working with you for `
-  );
+  const whatsappHref = buildWhatsAppUrl();
   const isVeg = item.diet === 'veg';
   const categoryLabel =
     MENU_CATEGORIES.find((c) => c.id === item.category)?.shortLabel ?? item.category;

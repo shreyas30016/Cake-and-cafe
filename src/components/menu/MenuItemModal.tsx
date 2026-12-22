@@ -99,9 +99,7 @@ export function MenuItemModal({ item, onClose }: MenuItemModalProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <Button
-              href={buildWhatsAppUrl(
-                `Hello EditoLabs, we saw your website demo (checked ${item.name}) and we are interested in working with you for `
-              )}
+              href={buildWhatsAppUrl()}
               target="_blank"
               rel="noreferrer"
               variant="whatsapp"

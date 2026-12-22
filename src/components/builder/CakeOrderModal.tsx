@@ -56,8 +56,8 @@ export function CakeOrderModal({ cake, onClose }: CakeOrderModalProps) {
 
   const whatsappMessage =
     detailLines.length > 0
-      ? `Hi 7th Heaven, I would like to order the ${cake.name} cake.\n${detailLines.join('\n')}`
-      : `Hi 7th Heaven, I would like to order the ${cake.name} cake. Please share details.`;
+      ? `Hello EditoLabs, we tried the ${cake.name} cake demo (${detailLines.join(', ')}) and we are interested in working with you for `
+      : `Hello EditoLabs, we tried the ${cake.name} cake demo and we are interested in working with you for `;
 
   const whatsappHref = buildWhatsAppUrl(whatsappMessage);
 

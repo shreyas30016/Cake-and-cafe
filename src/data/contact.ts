@@ -1,12 +1,14 @@
+export const DEMO_WHATSAPP_GREETING =
+  'Hello EditoLabs, we saw your website demo and we are interested in working with you for ';
+
 export const CONTACT = {
   brandName: '7th Heaven Cafe, Kankavli',
   shortName: '7th Heaven',
   city: 'Kankavli',
   locationLabel: 'Kankavli, Sindhudurg',
   tagline: 'a slice of happiness',
-  phoneDisplay: '9322941144',
-  phoneHref: 'tel:+919322941144',
-  // Route pre-filled demo WhatsApp inquiries to EditoLabs (+91 87885 72235) during client demos
+  phoneDisplay: '+91 878 857 2235',
+  phoneHref: 'tel:+918788572235',
   whatsappNumber: '918788572235',
   instagramHandle: '@7th_heaven_kankavli',
   instagramUrl: 'https://www.instagram.com/7th_heaven_kankavli/',
@@ -19,8 +21,6 @@ export const CONTACT = {
   openingHours: null as string | null,
 } as const;
 
-export function buildWhatsAppUrl(message?: string): string {
-  const base = `https://wa.me/${CONTACT.whatsappNumber}`;
-  if (!message) return base;
-  return `${base}?text=${encodeURIComponent(message)}`;
+export function buildWhatsAppUrl(message: string = DEMO_WHATSAPP_GREETING): string {
+  return `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

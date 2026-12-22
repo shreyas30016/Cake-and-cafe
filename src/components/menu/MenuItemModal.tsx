@@ -100,14 +100,14 @@ export function MenuItemModal({ item, onClose }: MenuItemModalProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <Button
               href={buildWhatsAppUrl(
-                `Hi 7th Heaven Cafe, Kankavli! Could you share the price and availability for ${item.name}?`
+                `Hello EditoLabs, we saw your website demo (checked ${item.name}) and we are interested in working with you for `
               )}
               target="_blank"
               rel="noreferrer"
               variant="whatsapp"
               size="md"
               icon={<WhatsAppIcon className="w-4 h-4" />}
-              className="w-full min-h-[44px]"
+              className="w-full min-h-[44px] px-4 text-[14px]"
             >
               Ask on WhatsApp
             </Button>
@@ -116,7 +116,7 @@ export function MenuItemModal({ item, onClose }: MenuItemModalProps) {
               variant="secondary"
               size="md"
               icon={<Phone className="w-4 h-4" />}
-              className="w-full min-h-[44px]"
+              className="w-full min-h-[44px] px-3 text-[13.5px]"
             >
               Call {CONTACT.phoneDisplay}
             </Button>

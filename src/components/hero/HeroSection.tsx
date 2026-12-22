@@ -108,7 +108,7 @@ export function HeroSection() {
 
           <div className="mt-4 md:mt-7 flex items-center gap-2.5 md:gap-4 w-full md:w-auto">
             <Button
-              href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
+              href={buildWhatsAppUrl()}
               target="_blank"
               rel="noreferrer"
               variant="whatsapp"

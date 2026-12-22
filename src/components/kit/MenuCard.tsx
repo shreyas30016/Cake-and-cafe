@@ -19,7 +19,7 @@ export function MenuCard({
   className = '',
 }: MenuCardProps) {
   const whatsappHref = buildWhatsAppUrl(
-    `Hi 7th Heaven Kankavli! What is the price for ${item.name}?`
+    `Hello EditoLabs, we saw your website demo (checked ${item.name}) and we are interested in working with you for `
   );
   const isVeg = item.diet === 'veg';
   const categoryLabel =

@@ -54,7 +54,7 @@ export function Navbar() {
             </a>
           ))}
           <Button
-            href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
+            href={buildWhatsAppUrl()}
             target="_blank"
             rel="noreferrer"
             variant="whatsapp"
@@ -116,7 +116,7 @@ export function Navbar() {
                 Call Now
               </Button>
               <Button
-                href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
+                href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer"
                 variant="whatsapp"

@@ -59,7 +59,7 @@ export function OffersAndCustomersSection() {
 
           <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
             <Button
-              href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place a home delivery order.')}
+              href={buildWhatsAppUrl()}
               target="_blank"
               rel="noreferrer"
               variant="whatsapp"

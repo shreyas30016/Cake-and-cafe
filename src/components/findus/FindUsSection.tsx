@@ -151,7 +151,7 @@ export function FindUsSection() {
 
               <div className="pt-4 flex flex-col gap-2.5">
                 <Button
-                  href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
+                  href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noreferrer"
                   variant="whatsapp"
@@ -170,7 +170,7 @@ export function FindUsSection() {
                     variant="outline-dark"
                     size="md"
                     icon={<Navigation className="w-4 h-4" />}
-                    className="w-full min-h-[44px]"
+                    className="w-full min-h-[44px] px-3 text-[14px]"
                   >
                     Get directions
                   </Button>
@@ -179,7 +179,7 @@ export function FindUsSection() {
                     variant="dark"
                     size="md"
                     icon={<Phone className="w-4 h-4" />}
-                    className="w-full min-h-[44px]"
+                    className="w-full min-h-[44px] px-3 text-[13.5px]"
                   >
                     Call {CONTACT.phoneDisplay}
                   </Button>

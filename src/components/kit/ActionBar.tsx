@@ -36,7 +36,7 @@ export function ActionBar() {
           <span>Call</span>
         </a>
         <a
-          href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli!')}
+          href={buildWhatsAppUrl()}
           target="_blank"
           rel="noreferrer"
           tabIndex={visible ? 0 : -1}
@@ -57,7 +57,7 @@ export function ActionBar() {
 
       {/* Desktop Bottom-Right Floating WhatsApp Button (56px orange) */}
       <a
-        href={buildWhatsAppUrl('Hi 7th Heaven Cafe, Kankavli! I would like to place an order.')}
+        href={buildWhatsAppUrl()}
         target="_blank"
         rel="noreferrer"
         aria-label="Order on WhatsApp"
